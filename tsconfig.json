@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // which JS version to output
+    "module": "commonjs", // convert import/export to require()
+    "outDir": "./dist", // compiled JS files go here
+    "strict": true, // strict type checking
+    "esModuleInterop": true, // allows: import express from "express"
+    "skipLibCheck": true, // skip type checks inside node_modules (faster)
+    "forceConsistentCasingInFileNames": true, // file name case must match exactly
+    "baseUrl": "./", // resolve imports from project root
+    "paths": {
+      "*": ["node_modules/*"] // also look for imports in node_modules
+    }
+  },
+  "include": ["src/**/*.ts"], // compile only .ts files inside src
+  "exclude": ["node_modules"] // ignore this folder
+}
