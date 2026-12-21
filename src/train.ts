@@ -51,20 +51,12 @@ const person1 = new Person(24, "Bruce", "WAYNE");
 
 /* MUSTAHKMLASH: TYPESCRIPT  TUTORIAL saytidagi 
 BASIC TYPElari qolganlarini o`rganib chiqaman. 
-B1)  TypeScript Types
-B2)  Type Annotations
-B3)  Type Inference
-B4)  Number Type
-B5)  String Type
-B6)  Boolean Type
-B7)  Object Type
-B8)  Array Type
-B9)  Tuple Types
-B10) Union Types
-B11) Unknown Type
-B12) Any Type
-B13) Enum Types
-B14) Type Aliases
+
+
+
+
+
+
 B15) String Literal Types
 B16) Never Type
 
@@ -74,6 +66,67 @@ TypeScript inherits the built-in types from JavaScript. There are two main type 
 Primitive types ==> string , number	, boolean, null, undefined, symbol
 Object types ==> function, array, class etc. */
 
+/* B2)  Type Annotations => TypeScript uses type annotations to explicitly specify types for identifiers such as variables, functions, objects, etc.
+TypeScript uses the following syntax after an identifier as the type annotation, which type can be any valid type:
+identifier: type;
+In this syntax:
+identifier can be a variable, constant, parameter, etc.
+type can be any valid type in TypeScript.
+Once you annotate an identifier with a type, you can use that identifier with the values of that type.If you assign values of different types, the TypeScript compiler will issue an error.
+*/
+
+/* B3)  Type Inference 
+Type inference =  type yozmasam, TypeScript uni o'zi taxmin qilib qo'yadi.
+
+// 1. Qayerda ishlaydi:
+
+let counter = 0;                   // o'zi number deb biladi
+function setCounter(max = 100) { }  // default qiymatdan: max number
+function double(n: number) { return n * 2; }  // qaytish turi: number
+
+2. Best common type(array'larda): TS barcha elementlarga mos keladigan bitta type tanlaydi.
+
+let a = [1, 2, null];      // (number | null)[]
+let b = [1, 2, "Cheese"];  // (number | string)[]
+
+3. Contextual typing: TS type'ni kod qayerda turganiga qarab aniqlaydi.
+
+document.addEventListener("click", (event) => {
+  event.button;  // "click" bo'lgani uchun event = MouseEvent
+});
+document.addEventListener("scroll", (event) => {
+  event.button;  // "scroll" da event oddiy Event, unda .button yo'q
+});
+
+Inference va annotation farqi:
+
+Inference: type'ni TS o'zi aniqlaydi.
+Annotation: type'ni o`zim yozishiim kerak. 
+o'zgaruvchini hozir e'lon qilib, qiymatni keyin berganda: let x: number;
+TS type'ni aniqlay olmasa (yoki any deb qo'ysa)
+
+Qisqasi: qiymat bersam, TS type'ni o'zi biladi.Qiymat bo'lmasa, type'ni o'zim yozishiim kerak */
+
+/* B4)  Number Type
+// As in JavaScript, TypeScript supports the number literals for decimal, hexadecimal, binary, and octal literals:
+let price: number; => Alternatively, you can initialize the price variable to a number:
+
+let bin = 0b100;
+let anotherBin: number = 0B010; => The binary number uses a leading zero followed by a lowercase or uppercase letter “B” e.g., 0b or 0B :
+
+let octal: number = 0o10; => An octal number uses a leading zero followed by the letter o (since ES2015) 0o. The digits after 0o are numbers in the range 0 through 7:
+
+let hexadecimal: number = 0XA; => Hexadecimal numbers use a leading zero followed by a lowercase or uppercase letter X (0x or 0X). The digits after the 0x must be in the range (0123456789ABCDEF). 
+
+let big: bigint = 9007199254740991n; Big Integers 
+The big integers represent whole numbers larger than 253 – 1. A bigint literal has the n character at the end of an integer literal like this:
+*/
+
+/*
+B5)  String Type
+Like JavaScript, TypeScript uses double quotes (") or single quotes (') to surround string literals:*/
+
+// B7)  Object Type B6)  Boolean Type : misol yechib ko`ramiz
 // shart: Agar name check qilganda faqat bruce ismi bo'lganda uni 'TEAM A LEADER, MIT GROUP' nomi va bydeafult yoshi bilan chiqsin
 /*
 interface Person {
@@ -99,7 +152,7 @@ console.log(check(person))
 console.log(check(person1))
 
 console.log(=====================)
-
+B8)  Array Type
 const arr: (number | string)[] = []
 
 arr.push(387)
@@ -108,24 +161,17 @@ arr.push("jddgjh")
 console.log(arr)
 */
 
-// TypeScript union Type (any)
+// B9)  Tuple Types => Use the tuple type to represent a fixed-length array with specific element types.
+let bgColor, headerColor: [number, number, number, number?];
+console.log("bgColor", (bgColor = [0, 255, 255, 0.5]));
+console.log("headerColor", (headerColor = [0, 255, 255]));
+
+/* B10) Union Types TypeScript union Type (any)
 // Summary: In this tutorial, you will learn about TypeScript union types and how to use them to declare variables that can hold values of different types.
 
 // Introduction to TypeScript union type
-// Sometimes, you will run into a function that expects a parameter that is either a number or a string.For example:
-
-/**/
-function add(a: any, b: any) {
-  if (typeof a === "number" && typeof b === "number") {
-    return a + b;
-  }
-  if (typeof a === "string" && typeof b === "string") {
-    return a.concat(b);
-  }
-  throw new Error("parameter number yoki string bo`lsin");
-}
-console.log(add(45, 423));
-console.log(add("MIT", "A12"));
+// Sometimes, you will run into a function that expects a parameter that is either a number or a string.For example: 
+*/
 
 /*TypeScript object Type
 Summary: In this tutorial, you’ll learn about the TypeScript object type and how to use object type annotations to describe the structure of objects accurately.
@@ -133,7 +179,7 @@ Introduction to TypeScript object type
 The TypeScript object type represents all values that are not primitive types. The following are primitive types in TypeScript:
 
 
-bu obyektga uni typelarini yozish usulubi lekin buni afzalgi interface orqali yasalgandan afzalligi ko`p emas*/
+bu obyektga uni typelarini yozish usulubi lekin buni afzalgi interface orqali yasalgandan afzalligi ko`p emas */
 
 let tanishtir: {
   firstName: string;
@@ -152,3 +198,107 @@ tanishtir = {
 console.log(tanishtir);
 
 // bundan interface uslubi eng yaxshirogi
+
+/* B11) Unknown Type
+
+let result: unknown;
+result = [1, 2, 3];
+const total = result.reduce((a: number, b: number) => a + b, 0);
+console.log(total);
+
+Output:
+'result' is of type 'unknown'.
+In this example, the result variable has the type of unknown. 
+We assign an array the result value, but its type is still unknown.
+Therefore, we cannot call the reduce() method of an array on it.
+To call the reduce() method on the result variable, 
+you need to use the type assertion to explicitly tell the TypeScript compiler that the type of the result is an array.
+For example:*/
+
+let natija: unknown;
+natija = [1, 2, 3];
+
+const total = (natija as number[]).reduce((a: number, b: number) => a + b, 0);
+console.log("natija", total); // 6
+
+/*n this example, we explicitly tell the TypeScript compiler that the type of the result is an array of numbers (result as number[]).
+Therefore, we can call the reduce() method on the result array without any issues.*/
+
+/* B12) Any Type => Sometimes, you may not know the type of a value because it comes from a third - party API.
+In this case, you want to opt out of the type checking and allow the value to pass through the compile - time check.
+To do that you can use the any type. */
+
+function add(a: any, b: any) {
+  if (typeof a === "number" && typeof b === "number") {
+    return a + b;
+  }
+  if (typeof a === "string" && typeof b === "string") {
+    return a.concat(b);
+  }
+  throw new Error("parameter number yoki string bo`lsin");
+}
+console.log(add(45, 423));
+console.log(add("MIT", "A12"));
+
+/* B13) Enum Types => An enum is a group of named constant values
+When to use an enum
+  You should use an enum when you:
+Have a small set of closely related fixed values.
+And these values are known at compile time.*/
+
+enum Month {
+  Jan,
+  Feb,
+  Mar,
+  Apr,
+  May,
+  Jun,
+  Jul,
+  Aug,
+  Sep,
+  Oct,
+  Nov,
+  Dec,
+}
+
+function isItSummer(month: Month) {
+  let isSummer: boolean;
+  switch (month) {
+    case Month.Jun:
+    case Month.Jul:
+    case Month.Aug:
+      isSummer = true;
+      break;
+    default:
+      isSummer = false;
+      break;
+  }
+  return isSummer;
+}
+
+console.log(isItSummer(Month.Jun)); // true
+console.log(isItSummer(6)); // true
+
+/*B14) Type Aliases
+// Intersection Types 
+// The following example shows how to create a type alias for the intersection type Personal & Contact: */
+type Personal = {
+  name: string;
+  age: number;
+};
+
+type Contact = {
+  email: string;
+  phone: string;
+};
+
+type Candidate = Personal & Contact;
+
+let candidate: Candidate = {
+  name: "Bruce",
+  age: 24,
+  email: "email@example.com",
+  phone: "(000)-123-4567",
+};
+
+console.log(candidate);
