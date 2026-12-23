@@ -437,13 +437,6 @@ default:
 
 console.log("B1~B16 ENDED");
 
-console.log("Control Flow Statements C1-C6 CHAPTER START");
-console.log("MAVZULAR: if else, switch case ,for ,while, do while ,break");
-
-//========.   C1  =====
-// The if…else if…else statement can have one or more else if branches but only one else branch.
-// misol uchun:
-
 let discount: number;
 let itemCount = 11;
 
@@ -605,3 +598,332 @@ const result: SquareNumber[] = getSquareNumbers([1, 2, 3]);
 
 console.log(result);
 // [ { number: 1, square: 1 }, { number: 2, square: 4 }, { number: 3, square: 9 } ]
+
+/*
+  TypeScript mashqlar
+  Mavzu: Basic Types + Control Flow (if else, switch, for, while, do while, break)
+
+  Qoidalar
+  1. Parametr va return type'ni har doim yozing
+  2. any ishlatmang
+  3. Har bir yechimni console.log bilan tekshiring
+*/
+
+export {}; // faylni alohida modul qiladi
+
+/*#################### 1-DARAJA: if else ####################*/
+
+/*=================== TASK 1: Kino chiptasi ===================
+Topshiriq sharti:
+Shunday function yozing, u yoshni (number) qabul qilsin va chipta narxini qaytarsin:
+ MASALAN:
+getTicketPrice(5)  return 0
+getTicketPrice(17) return 5000
+getTicketPrice(65) return 3000
+getTicketPrice(-2) return -1*/
+
+// Masalaning yechimi:
+function getTicketPrice(age: number): number {
+  if (age < 0) {
+    // manfiy yosh / negative age
+    return -1;
+  } else if (age < 7) {
+    // 0-6 yosh / age 0-6
+    return 0;
+  } else if (age <= 17) {
+    // 7-17 yosh / age 7-17
+    return 5000;
+  } else if (age <= 64) {
+    // 18-64 yosh / age 18-64
+    return 10000;
+  } else {
+    // 65 va katta / 65 and older
+    return 3000;
+  }
+}
+
+console.log(getTicketPrice(5)); // 0
+console.log(getTicketPrice(17)); // 5000
+console.log(getTicketPrice(65)); // 3000
+console.log(getTicketPrice(-2)); // -1
+
+/*=================== TASK 2: Parol kuchi ===================
+Topshiriq sharti:
+Shunday function yozing, u parolni (string) qabul qilsin va uning kuchini qaytarsin:
+  uzunligi 6 dan kichik                          -> "weak"
+  uzunligi 10 yoki undan katta VA raqami bor     -> "strong"
+  qolgan barcha holatlar                         -> "medium"
+Return type oddiy string emas, literal type bolsin: "weak" | "medium" | "strong"
+
+MASALAN:
+checkPassword("abc1")         return "weak"
+checkPassword("abcdefghijkl") return "medium"
+checkPassword("abcdefghij1")  return "strong"
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 3: Qiymatni tasvirlash ===================
+Topshiriq sharti:
+Shunday function yozing, u string | number | boolean qabul qilsin va type'iga qarab string qaytarsin:
+  string  -> "text: <uzunligi>"
+  number  -> "even" (juft) yoki "odd" (toq)
+  boolean -> "yes" yoki "no"
+
+MASALAN:
+describeValue("hello") return "text: 5"
+describeValue(7)       return "odd"
+describeValue(true)    return "yes"
+*/
+
+// Masalaning yechimi:
+
+/*#################### 2-DARAJA: switch case ####################*/
+
+/*=================== TASK 4: Buyurtma holati ===================
+Topshiriq sharti:
+OrderStatus nomli enum yarating: Pending, Paid, Shipped, Delivered.
+Shunday function yozing, u OrderStatus qabul qilsin va switch orqali xabar qaytarsin:
+  Pending   -> "Waiting for payment"
+  Paid      -> "Preparing your order"
+  Shipped   -> "On the way"
+  Delivered -> "Completed"
+
+MASALAN:
+getStatusMessage(OrderStatus.Shipped) return "On the way"
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 5: Kalkulyator ===================
+Topshiriq sharti:
+Shunday function yozing, u ikkita raqam va amalni qabul qilsin.
+Amal faqat shulardan biri bolsin: "+" | "-" | "*" | "/"
+Natijani qaytarsin. Agar 0 ga bolinsa, "Cannot divide by zero" qaytarsin.
+Return type qanday bolishini ozingiz oylab toping.
+
+MASALAN:
+calculate(6, 3, "*") return 18
+calculate(6, 3, "/") return 2
+calculate(6, 0, "/") return "Cannot divide by zero"
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 6: Oydagi kunlar ===================
+Topshiriq sharti:
+Shunday function yozing, u oy raqamini (1-12) va kabisa yilmi (boolean) qabul qilsin
+va shu oyda necha kun borligini qaytarsin. Notogri oy uchun null qaytarsin.
+Shart: bir xil natijali case'larni birlashtiring, 12 marta return yozmang.
+
+MASALAN:
+getDaysInMonth(4, false)  return 30
+getDaysInMonth(2, true)   return 29
+getDaysInMonth(2, false)  return 28
+getDaysInMonth(13, false) return null
+*/
+
+// Masalaning yechimi:
+
+/*#################### 3-DARAJA: for ####################*/
+
+/*=================== TASK 7: Unli harflar ===================
+Topshiriq sharti:
+Shunday function yozing, u string qabul qilsin va ichida nechta unli harf (a, e, i, o, u)
+borligini qaytarsin. Katta va kichik harflar farq qilmasin.
+
+MASALAN:
+countVowels("TypeScript") return 2
+countVowels("AEIOU")      return 5
+countVowels("xyz")        return 0
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 8: Sozlar uzunligi ===================
+Topshiriq sharti:
+Shunday function yozing, u sozlardan iborat array qabul qilsin va har bir soz uchun
+sozning ozi va uzunligidan tashkil topgan object hosil qilib, ularni array ichida qaytarsin.
+Object uchun type alias yarating. map ishlatmang, for ishlating.
+
+MASALAN:
+getWordLengths(["cat", "house"]) return [{word: "cat", length: 3}, {word: "house", length: 5}]
+getWordLengths([])               return []
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 9: FizzBuzz ===================
+Topshiriq sharti:
+Shunday function yozing, u n raqamini qabul qilsin va 1 dan n gacha array qaytarsin:
+  3 ga ham, 5 ga ham bolinsa -> "FizzBuzz"
+  faqat 3 ga bolinsa         -> "Fizz"
+  faqat 5 ga bolinsa         -> "Buzz"
+  aks holda                  -> raqamning ozi (number)
+
+MASALAN:
+fizzBuzz(5) return [1, 2, "Fizz", 4, "Buzz"]
+fizzBuzz(15) ning oxirgi elementi "FizzBuzz"
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 10: Eng kichik va eng katta ===================
+Topshiriq sharti:
+Shunday function yozing, u raqamlar arrayini qabul qilsin va tuple qaytarsin: [min, max]
+Array bosh bolsa, null qaytarsin. Math.min, Math.max va sort ishlatmang.
+
+MASALAN:
+findMinMax([4, -2, 9, 1]) return [-2, 9]
+findMinMax([-5, -3])      return [-5, -3]
+findMinMax([])            return null
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 11: Faqat raqamlar yigindisi ===================
+Topshiriq sharti:
+Shunday function yozing, u unknown[] qabul qilsin va faqat number type'dagi
+elementlar yigindisini qaytarsin. "5" string, demak u hisobga kirmaydi.
+
+MASALAN:
+sumOnlyNumbers([1, "5", true, 10, null]) return 11
+sumOnlyNumbers(["a", "b"])               return 0
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 12: Palindrom ===================
+Topshiriq sharti:
+Shunday function yozing, u string qabul qilsin va u palindrom (ikki tomondan bir xil oqiladi)
+bolsa true, aks holda false qaytarsin. Katta va kichik harflar farq qilmasin.
+reverse ishlatmang.
+
+MASALAN:
+isPalindrome("Level") return true
+isPalindrome("hello") return false
+*/
+
+// Masalaning yechimi:
+
+/*#################### 4-DARAJA: while, do while ####################*/
+
+/*=================== TASK 13: Raqamlar yigindisi ===================
+Topshiriq sharti:
+Shunday function yozing, u musbat butun son qabul qilsin va uning raqamlari yigindisini qaytarsin.
+Sonni string'ga aylantirmang, while bilan yeching.
+
+MASALAN:
+sumDigits(1234) return 10
+sumDigits(905)  return 14
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 14: Jamgarma ===================
+Topshiriq sharti:
+Shunday function yozing, u boshlangich pul, yillik foiz va maqsad summani qabul qilsin
+va maqsadga yetish uchun necha yil kerakligini qaytarsin.
+Har yili pul shu foizga kopayadi. Pul yoki foiz 0 yoki manfiy bolsa, -1 qaytarsin.
+
+MASALAN:
+yearsToGoal(1000, 10, 1300) return 3    (1100 -> 1210 -> 1331)
+yearsToGoal(500, 5, 500)    return 0
+yearsToGoal(1000, 0, 2000)  return -1
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 15: Collatz qadamlari ===================
+Topshiriq sharti:
+Shunday function yozing, u musbat butun son qabul qilsin va u 1 ga yetguncha
+necha qadam ketishini qaytarsin:
+  son juft bolsa -> 2 ga boling
+  son toq bolsa  -> 3 ga kopaytirib, 1 qoshing
+
+MASALAN:
+collatzSteps(6) return 8    (6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1)
+collatzSteps(1) return 0
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 16: Nechta raqam bor ===================
+Topshiriq sharti:
+Shunday function yozing, u 0 yoki musbat butun son qabul qilsin va unda nechta raqam
+borligini qaytarsin. do while ishlating, string'ga aylantirmang.
+Oylab koring: nega bu yerda while emas, do while qulayroq? (0 ga etibor bering)
+
+MASALAN:
+countDigits(4821) return 4
+countDigits(0)    return 1
+*/
+
+// Masalaning yechimi:
+
+/*#################### 5-DARAJA: break + aralash ####################*/
+
+/*=================== TASK 17: Byudjet ===================
+Topshiriq sharti:
+Shunday function yozing, u narxlar arrayi va byudjetni qabul qilsin.
+Mahsulotlar tartib bilan olinadi. Pul yetmagan birinchi mahsulotda toxtang (break)
+va nechta mahsulot olinganini qaytaring.
+
+MASALAN:
+countAffordable([30, 20, 40, 5], 60) return 2    (40 ga yetmadi, 5 ga otilmaydi)
+countAffordable([100], 50)           return 0
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 18: Two Sum ===================
+Topshiriq sharti:
+Shunday function yozing, u raqamlar arrayi va target qabul qilsin.
+Yigindisi target'ga teng bolgan ikkita elementning indekslarini tuple qilib qaytarsin.
+Topilmasa null qaytarsin. Bitta elementni ikki marta ishlatish mumkin emas.
+
+MASALAN:
+twoSum([2, 7, 11, 15], 9) return [0, 1]
+twoSum([3, 2, 4], 6)      return [1, 2]
+twoSum([1, 2], 10)        return null
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 19: Shakl yuzasi ===================
+Topshiriq sharti:
+Uchta type alias yarating, har birida kind nomli literal property bolsin:
+  Circle    -> kind: "circle",    radius
+  Square    -> kind: "square",    side
+  Rectangle -> kind: "rectangle", width, height
+Ularni Shape nomli union type'ga birlashtiring.
+Shunday function yozing, u Shape qabul qilsin va switch (shape.kind) orqali yuzasini qaytarsin.
+default qismida never type'dan foydalaning: yangi shakl qoshilib, case'i unutilsa,
+TypeScript xato korsatsin.
+
+MASALAN:
+getArea({ kind: "square", side: 4 })                return 16
+getArea({ kind: "rectangle", width: 3, height: 5 }) return 15
+getArea({ kind: "circle", radius: 1 })              return 3.141592653589793
+*/
+
+// Masalaning yechimi:
+
+/*=================== TASK 20: Mini bankomat ===================
+Topshiriq sharti:
+Transaction nomli tuple type yarating: [amal, summa], amal faqat "deposit" | "withdraw".
+Shunday function yozing, u boshlangich balans va Transaction arrayini qabul qilsin:
+  deposit  -> balansga qoshiladi
+  withdraw -> balansdan ayiriladi
+Yechishga pul yetmasa, amal bajarilmasin va butun jarayon shu yerda toxtasin.
+Yakuniy balans va bajarilgan amallar sonini object qilib qaytarsin.
+Diqqat: switch ichidagi break tashqi for'ni toxtatmaydi.
+
+MASALAN:
+runTransactions(100, [["deposit", 50], ["withdraw", 120], ["withdraw", 80], ["deposit", 10]])
+return { balance: 30, completed: 2 }
+
+runTransactions(0, []) return { balance: 0, completed: 0 }
+*/
+
+// Masalaning yechimi:
