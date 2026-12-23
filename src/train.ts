@@ -2,7 +2,7 @@ console.log("hello world");
 
 //Compiled Language: JAVA, Golang, C, C++, C#, Rust   ==>  COMPILING & RUNNING
 
-// Interpretted Language: NodeJS, Python, PHP, Ruby.  ==> RUNNING
+// Interpreted Language: NodeJS, Python, PHP, Ruby.  ==> RUNNING
 
 //ERROR
 
@@ -32,7 +32,7 @@ console.log(inson);
 
 //TYPE ARRAY
 let skills: (number | string)[]; //number or string degani
-skills = ["Problem Sovling", "Software Design", "Programming", 100];
+skills = ["Problem Solving", "Software Design", "Programming", 100];
 
 //TYPE CLASS
 class Person {
@@ -67,7 +67,7 @@ const person1 = new Person(24, "Bruce", "WAYNE");
 
 //
 
-// MUSTAHKMLASH: TYPESCRIPT  TUTORIAL saytidagi
+// MUSTAHKAMLASH: TYPESCRIPT  TUTORIAL saytidagi
 
 console.log("BASIC TYPElari qolganlarini o`rganib chiqaman.(B1~B16)");
 console.log(
@@ -115,11 +115,11 @@ document.addEventListener("scroll", (event) => {
 Inference va annotation farqi:
 
 Inference: type'ni TS o'zi aniqlaydi.
-Annotation: type'ni o`zim yozishiim kerak. 
+Annotation: type'ni o`zim yozishim kerak. 
 o'zgaruvchini hozir e'lon qilib, qiymatni keyin berganda: let x: number;
 TS type'ni aniqlay olmasa (yoki any deb qo'ysa)
 
-Qisqasi: qiymat bersam, TS type'ni o'zi biladi.Qiymat bo'lmasa, type'ni o'zim yozishiim kerak */
+Qisqasi: qiymat bersam, TS type'ni o'zi biladi.Qiymat bo'lmasa, type'ni o'zim yozishim kerak */
 
 /* B4)  Number Type
  As in JavaScript, TypeScript supports the number literals for decimal, hexadecimal, binary, and octal literals:
@@ -133,7 +133,7 @@ let octal: number = 0o10; => An octal number uses a leading zero followed by the
 let hexadecimal: number = 0XA; => Hexadecimal numbers use a leading zero followed by a lowercase or uppercase letter X (0x or 0X). The digits after the 0x must be in the range (0123456789ABCDEF). 
 
 let big: bigint = 9007199254740991n; Big Integers 
-The big integers represent whole numbers larger than 253 – 1. A bigint literal has the n character at the end of an integer literal like this:
+The big integers represent whole numbers larger than 2^53 – 1. A bigint literal has the n character at the end of an integer literal like this:
 */
 
 /*
@@ -141,7 +141,7 @@ B5)  String Type
 Like JavaScript, TypeScript uses double quotes (") or single quotes (') to surround string literals:*/
 
 // B7)  Object Type B6)  Boolean Type : misol yechib ko`ramiz
-// shart: Agar name check qilganda faqat bruce ismi bo'lganda uni 'TEAM A LEADER, MIT GROUP' nomi va bydeafult yoshi bilan chiqsin
+// shart: Agar name check qilganda faqat bruce ismi bo'lganda uni 'TEAM A LEADER, MIT GROUP' nomi va by default yoshi bilan chiqsin
 /*
 interface Person {
   name: string
@@ -165,7 +165,7 @@ function check({ name, age }: Person) {
 console.log(check(person))
 console.log(check(person1))
 
-console.log(=====================)
+console.log("=====================")
 B8)  Array Type
 const arr: (number | string)[] = []
 
@@ -180,7 +180,7 @@ let bgColor, headerColor: [number, number, number, number?];
 console.log("bgColor", (bgColor = [0, 255, 255, 0.5]));
 console.log("headerColor", (headerColor = [0, 255, 255]));
 
-/* B10) Union Types TypeScript union Type (any)
+/* B10) Union Types (TypeScript union type)
 Summary: In this tutorial, you will learn about TypeScript union types and how to use them to declare variables that can hold values of different types.
 
 Introduction to TypeScript union type
@@ -193,7 +193,7 @@ Introduction to TypeScript object type
 The TypeScript object type represents all values that are not primitive types. The following are primitive types in TypeScript:
 
 
-bu obyektga uni typelarini yozish usulubi lekin buni afzalgi interface orqali yasalgandan afzalligi ko`p emas */
+bu obyektga uni typelarini yozish uslubi lekin buni interface orqali yasalgandan afzalligi ko`p emas */
 
 let tanishtir: {
   firstName: string;
@@ -211,7 +211,7 @@ tanishtir = {
 };
 console.log(tanishtir);
 
-// bundan interface uslubi eng yaxshirogi
+// bundan interface uslubi yaxshiroq
 
 /* B11) Unknown Type
 
@@ -235,11 +235,11 @@ natija = [1, 2, 3];
 const total = (natija as number[]).reduce((a: number, b: number) => a + b, 0);
 console.log("natija", total); // 6
 
-/*n this example, we explicitly tell the TypeScript compiler that the type of the result is an array of numbers (result as number[]).
+/* In this example, we explicitly tell the TypeScript compiler that the type of the result is an array of numbers (result as number[]).
 Therefore, we can call the reduce() method on the result array without any issues.*/
 
-/* B12) Any Type => Sometimes, you may not know the type of a value because it comes from a third - party API.
-In this case, you want to opt out of the type checking and allow the value to pass through the compile - time check.
+/* B12) Any Type => Sometimes, you may not know the type of a value because it comes from a third-party API.
+In this case, you want to opt out of the type checking and allow the value to pass through the compile-time check.
 To do that you can use the any type. */
 
 function add(a: any, b: any) {
@@ -344,10 +344,10 @@ let status: string;
 status = "error";   // 
 status = "salom";   // 
 
-/String Literal esa faqat belgilangan qiymatni qabul qiladi:
+String Literal esa faqat belgilangan qiymatni qabul qiladi:
 
 
-/*
+
 Demak, string matnning turini belgilaydi, String Literal esa uning aniq qiymatini ham belgilaydi.
 
 2. Union Type bilan ishlatish
@@ -401,19 +401,19 @@ function checkRole(role: UserRole) {
 }
 
 checkRole("admin"); // 
-checkRole("hacker"); //  8/
+checkRole("hacker"); */
 
 /*
 Muhim: String Literal Type dasturlash paytida xatolarni aniqlaydi, lekin serverga tashqaridan keladigan ma’lumotlarni avtomatik tekshirmaydi. Buning uchun runtime validation ham kerak.
 5. Esda saqlash
 Tushuncha	Misol	Vazifasi
 String	string	Istalgan matn
-Literal Type	"""admin"""	Bitta aniq qiymat
-Union Type	"""admin"" \| ""user"""	Bir nechta ruxsat etilgan qiymat
+Literal Type	"admin"	Bitta aniq qiymat
+Union Type	"admin" | "user"	Bir nechta ruxsat etilgan qiymat
 Type Alias	type Role = ...	Type'ga nom berish va qayta ishlatish */
 
 /* B16) Never Type
-### `never`**&#x20;Type**
+`never` Type
 
 `never` — hech qanday qiymatni qabul qilmaydigan type.
 
@@ -513,10 +513,10 @@ const memberSchema = new mongoose.Schema({
 
 const Member = mongoose.model("Member", memberSchema);
 
-await Member.create({`
+await Member.create({
   name: "Rafael",
   age: 15,
-`});
+});
 
 Bu safar Mongoose xato beradi, chunki yosh uchun belgilangan talab 18
 
@@ -525,7 +525,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 if (typeof process.env.Is_Admin === "string") {
-  console.log("nega ishlayabdi?");
+  console.log("nega ishlayapti?");
 } else {
   console.log("ishga tushdim");
 }
@@ -569,7 +569,7 @@ console.log(key);
 */
 
 // Architecture Pattern: MVC (Model View Controller),
-//  DI(Dependency. Injection ), MVP(Model View Presenter)
+//  DI(Dependency Injection), MVP(Model View Presenter)
 
 //Design Pattern: Middleware, Decorator
 
