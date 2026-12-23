@@ -481,11 +481,11 @@ console.log(`Siz ${discount}% chegirma oldingiz. `);
 */
 
 //======== MEETING ============
-
+/*
 import mongoose from "mongoose";
-import db from "./server";
+ import db from "./server";
 
-// MongoDB
+MongoDB
 async function createMember(name: string, age: number) {
   if (!Number.isInteger(age) || age < 18) {
     return console.log("Yosh 18 dan kichik yoki noto‘g‘ri!");
@@ -501,6 +501,7 @@ async function createMember(name: string, age: number) {
 
 createMember("Rafael", 16); // Error
 createMember("Rafael", 20); // Okay
+*/
 
 /*
 Bu ishlaydi. 
@@ -524,7 +525,7 @@ await Member.create({`
   age: 15,
 `});
 
-// Bu safar Mongoose xato beradi, chunki yosh uchun belgilangan talab 18
+Bu safar Mongoose xato beradi, chunki yosh uchun belgilangan talab 18
 
 import dotenv from "dotenv";
 
@@ -573,3 +574,8 @@ key.push({ name: "Eshmat", surname: "falonchiyev" });
 console.log(key);
 
 */
+
+// Architecture Pattern: MVC (Model View Controller),
+//  DI(Dependency. Injection ), MVP(Model View Presenter)
+
+//Design Pattern: Middleware, Decorator
