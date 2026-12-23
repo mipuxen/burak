@@ -662,6 +662,21 @@ checkPassword("abcdefghij1")  return "strong"
 */
 
 // Masalaning yechimi:
+// Faqat shu 3 ta qiymat mumkin
+type PasswordStrength = "kuchsiz parol" | "ortacha parol" | "kuchli parol";
+
+function checkPassword(password: string): PasswordStrength {
+  // Parolda raqam bormi? / Does it contain a digit?
+  const hasNumber: boolean = /\d/.test(password);
+
+  if (password.length < 6) return "kuchsiz parol";
+  if (password.length >= 10 && hasNumber) return "kuchli parol";
+  return "ortacha parol";
+}
+
+console.log(checkPassword("abc1")); // kuchsiz parol
+console.log(checkPassword("abcdefghijkl")); // ortacha parol
+console.log(checkPassword("abcdefghij1")); // kuchli parol
 
 /*=================== TASK 3: Qiymatni tasvirlash ===================
 Topshiriq sharti:
@@ -677,6 +692,20 @@ describeValue(true)    return "yes"
 */
 
 // Masalaning yechimi:
+function describeValue(value: string | number | boolean): string {
+  // Bu yerda value
+  if (typeof value === "string") return `text: ${value.length}`;
+
+  // Bu yerda value: number
+  if (typeof value === "number") return value % 2 === 0 ? "even" : "odd";
+
+  // Faqat boolean qoldi
+  return value ? "yes" : "no";
+}
+
+console.log(describeValue("hello")); // text: 5
+console.log(describeValue(7)); // odd
+console.log(describeValue(true)); // yes
 
 /*#################### 2-DARAJA: switch case ####################*/
 
@@ -694,6 +723,27 @@ getStatusMessage(OrderStatus.Shipped) return "On the way"
 */
 
 // Masalaning yechimi:
+enum OrderStatus {
+  Pending = "Pending",
+  Paid = "PAID",
+  Shipped = "SHIPPED",
+  Delivered = "DELIVERED",
+}
+
+function getStatusMessage(status: OrderStatus): string {
+  switch (status) {
+    case OrderStatus.Pending:
+      return "waiting for payment";
+    case OrderStatus.Paid:
+      return "Preparing for your order";
+    case OrderStatus.Shipped:
+      return "on the way";
+    case OrderStatus.Delivered:
+      return "Completed";
+  }
+}
+
+console.log(getStatusMessage(OrderStatus.Shipped));
 
 /*=================== TASK 5: Kalkulyator ===================
 Topshiriq sharti:
@@ -709,7 +759,50 @@ calculate(6, 0, "/") return "Cannot divide by zero"
 */
 
 // Masalaning yechimi:
+//faqat shu 4 ta amal mumkin
+// type Operator = "+" | "-" | "*" | "/";
 
+// function calculate(a: number, b: number, operator: Operator): number | string {
+//   switch (operator) {
+//     case "+":
+//       return a + b;
+//     case "-":
+//       return a - b;
+//     case "*":
+//       return a * b;
+//     case "/":
+//       return a / b;
+
+//       if (b === 0) return "cannot divide by zero";
+//       return a / b;
+//   }
+// }
+
+// console.log(calculate(6, 3, "*")); // 18
+// console.log(calculate(6, 3, "/")); // 2
+// console.log(calculate(6, 0, "/")); // Cannot
+
+// Faqat shu 4 ta amal mumkin / Only these 4 operators are allowed
+type Operator = "+" | "-" | "*" | "/";
+
+function calculate(a: number, b: number, operator: Operator): number | string {
+  switch (operator) {
+    case "+":
+      return a + b;
+    case "-":
+      return a - b;
+    case "*":
+      return a * b;
+    case "/":
+      // 0 ga bo'lishni tekshiramiz / Check division by zero
+      if (b === 0) return "Cannot divide by zero";
+      return a / b;
+  }
+}
+
+console.log(calculate(6, 3, "*")); // 18
+console.log(calculate(6, 3, "/")); // 2
+console.log(calculate(6, 0, "/")); // Cannot divide by zero
 /*=================== TASK 6: Oydagi kunlar ===================
 Topshiriq sharti:
 Shunday function yozing, u oy raqamini (1-12) va kabisa yilmi (boolean) qabul qilsin
