@@ -49,18 +49,32 @@ class Person {
 
 const person1 = new Person(24, "Bruce", "WAYNE");
 
-/* MUSTAHKMLASH: TYPESCRIPT  TUTORIAL saytidagi 
-BASIC TYPElari qolganlarini o`rganib chiqaman. 
+//
 
+//
 
+//
 
+//
 
+//
 
+//
 
-B15) String Literal Types
-B16) Never Type
+//
 
+//
 
+//
+
+// MUSTAHKMLASH: TYPESCRIPT  TUTORIAL saytidagi
+
+console.log("BASIC TYPElari qolganlarini o`rganib chiqaman.(B1~B16)");
+console.log(
+  "MAVZULAR: TypeScript Types, Type Annotations, Type Inference, Number Type, String Type, Boolean Type,Object Type, Array Type, Tuple Types, Union Types, Unknown Type, Any Type, Enum Types, Type Aliases, String Literal Types,Never Type",
+);
+
+/* 
 B1)  TypeScript Types :
 TypeScript inherits the built-in types from JavaScript. There are two main type categories:
 Primitive types ==> string , number	, boolean, null, undefined, symbol
@@ -78,7 +92,7 @@ Once you annotate an identifier with a type, you can use that identifier with th
 /* B3)  Type Inference 
 Type inference =  type yozmasam, TypeScript uni o'zi taxmin qilib qo'yadi.
 
-// 1. Qayerda ishlaydi:
+1. Qayerda ishlaydi:
 
 let counter = 0;                   // o'zi number deb biladi
 function setCounter(max = 100) { }  // default qiymatdan: max number
@@ -108,7 +122,7 @@ TS type'ni aniqlay olmasa (yoki any deb qo'ysa)
 Qisqasi: qiymat bersam, TS type'ni o'zi biladi.Qiymat bo'lmasa, type'ni o'zim yozishiim kerak */
 
 /* B4)  Number Type
-// As in JavaScript, TypeScript supports the number literals for decimal, hexadecimal, binary, and octal literals:
+ As in JavaScript, TypeScript supports the number literals for decimal, hexadecimal, binary, and octal literals:
 let price: number; => Alternatively, you can initialize the price variable to a number:
 
 let bin = 0b100;
@@ -167,10 +181,10 @@ console.log("bgColor", (bgColor = [0, 255, 255, 0.5]));
 console.log("headerColor", (headerColor = [0, 255, 255]));
 
 /* B10) Union Types TypeScript union Type (any)
-// Summary: In this tutorial, you will learn about TypeScript union types and how to use them to declare variables that can hold values of different types.
+Summary: In this tutorial, you will learn about TypeScript union types and how to use them to declare variables that can hold values of different types.
 
-// Introduction to TypeScript union type
-// Sometimes, you will run into a function that expects a parameter that is either a number or a string.For example: 
+Introduction to TypeScript union type
+Sometimes, you will run into a function that expects a parameter that is either a number or a string.For example: 
 */
 
 /*TypeScript object Type
@@ -280,8 +294,8 @@ console.log(isItSummer(Month.Jun)); // true
 console.log(isItSummer(6)); // true
 
 /*B14) Type Aliases
-// Intersection Types 
-// The following example shows how to create a type alias for the intersection type Personal & Contact: */
+Intersection Types 
+ The following example shows how to create a type alias for the intersection type Personal & Contact: */
 type Personal = {
   name: string;
   age: number;
@@ -302,3 +316,260 @@ let candidate: Candidate = {
 };
 
 console.log(candidate);
+
+// 21.dec dushanba darsdagini qaytarish
+
+// TYPE INTERFACE
+
+interface PersonType {
+  name: string;
+  age: number;
+  married?: boolean; //OPTIONAL
+}
+
+const person: PersonType = {
+  name: "Martin",
+  age: 30,
+};
+
+console.log("person", person);
+
+/* B15) String Literal Types => o‘zgaruvchiga faqat oldindan belgilangan aniq matn qiymatlarini qabul qilishga ruxsat beradigan type.
+1. Oddiy string va String Literal farqi
+Oddiy string istalgan matnni qabul qiladi: 
+
+let status: string;
+
+
+status = "error";   // 
+status = "salom";   // 
+
+/String Literal esa faqat belgilangan qiymatni qabul qiladi:
+
+
+/*
+Demak, string matnning turini belgilaydi, String Literal esa uning aniq qiymatini ham belgilaydi.
+
+2. Union Type bilan ishlatish
+Bir nechta qiymatga ruxsat bermoqchi bo‘lsak, | (yoki) operatoridan foydalanamiz.
+let mouseEvent: "click" | "dblclick" | "mouseup" | "mousedown";
+TypeScript shu to‘rtta qiymatdan boshqa qiymat yozishingizga yo‘l qo‘ymaydi.
+
+3. Type Alias
+Tasavvur qiling, bir xil type'ni bir nechta o‘zgaruvchida ishlatmoqchisiz. */
+
+// Yomon uslub:
+// let event1: "click" | "dblclick" | "mouseup" | "mousedown";
+// let event2: "click" | "dblclick" | "mouseup" | "mousedown";
+// let event3: "click" | "dblclick" | "mouseup" | "mousedown";
+
+// Kod takrorlanyapti. Keyinchalik qiymatlarni o‘zgartirish ham qiyinlashadi.
+
+// Professional uslub:
+type MyMouseEvent = "click" | "dblclick" | "mouseup" | "mousedown";
+
+let event1: MyMouseEvent;
+let event2: MyMouseEvent;
+let event3: MyMouseEvent;
+
+/*
+type yordamida qayta foydalanish mumkin bo‘lgan maxsus type yaratdik.
+4. Real loyihada ishlatilishi
+Masalan, ZenMart loyihangda buyurtma holatini boshqarish:*/
+/*
+type OrderStatus = "pending" | "paid" | "shipped" | "delivered" | "cancelled";
+
+let orderStatus: OrderStatus = "pending";
+
+orderStatus = "paid";    
+orderStatus = "shipped";
+orderStatus = "hello"; */
+
+/*
+Order lifecycle
+1. pending — To‘lov kutilmoqda.
+2. paid — To‘lov amalga oshirildi.
+3. shipped — Mahsulot jo‘natildi.
+4. delivered — Mahsulot yetkazildi.
+cancelled — Buyurtma bekor qilindi.*/
+
+/*   Yoki foydalanuvchi huquqlarini belgilashda:
+type UserRole = "admin" | "seller" | "customer";
+
+function checkRole(role: UserRole) {
+  console.log(role);
+}
+
+checkRole("admin"); // 
+checkRole("hacker"); //  8/
+
+/*
+Muhim: String Literal Type dasturlash paytida xatolarni aniqlaydi, lekin serverga tashqaridan keladigan ma’lumotlarni avtomatik tekshirmaydi. Buning uchun runtime validation ham kerak.
+5. Esda saqlash
+Tushuncha	Misol	Vazifasi
+String	string	Istalgan matn
+Literal Type	"""admin"""	Bitta aniq qiymat
+Union Type	"""admin"" \| ""user"""	Bir nechta ruxsat etilgan qiymat
+Type Alias	type Role = ...	Type'ga nom berish va qayta ishlatish */
+
+/* B16) Never Type
+### `never`**&#x20;Type**
+
+`never` — hech qanday qiymatni qabul qilmaydigan type.
+
+```
+let value: never = "hello"; 
+```
+Qayerda ishlatiladi?
+
+- Doim xatolik chiqaradigan funksiyalarda.
+- Cheksiz sikllarda.
+- `switch` ichida unutilgan `case`larni aniqlashda.
+
+default:
+    const unreachable: never = role;
+    throw new Error("Invalid role");
+
+- `never` — xatoni kod yozish vaqtida aniqlaydi.
+- `throw` — xatolikni dastur ishlayotganida chiqaradi.
+
+**Farqi:** `void` qiymat qaytarmaydi, `never` esa hech qachon normal yakunlanmaydi. */
+
+console.log("B1~B16 ENDED");
+
+console.log("Control Flow Statements C1-C6 CHAPTER START");
+console.log("MAVZULAR: if else, switch case ,for ,while, do while ,break");
+
+//========.   C1  =====
+// The if…else if…else statement can have one or more else if branches but only one else branch.
+// misol uchun:
+
+let discount: number;
+let itemCount = 11;
+
+if (itemCount > 0 && itemCount <= 5) {
+  //If the number of items is less than or equal to 5, the discount is 5%. The statement in the if branch executes.
+  discount = 5;
+} else if (itemCount > 5 && itemCount <= 10) {
+  // If the number of items is less than or equal to 10, the discount is 10%. The statement in the else if branch executes.
+  discount = 10;
+} else {
+  // When the number of items is greater than 10, the discount is 15%. The statement in the else branch executes
+  discount = 15;
+}
+
+console.log(`Siz ${discount}% chegirma oldingiz. `);
+
+/* Bu misolda mahsulotlar soni har doim noldan katta deb hisoblanadi. Biroq, mahsulotlar soni noldan kichik yoki 10 dan katta bo‘lsa, 15% chegirma qo‘llaniladi. 
+lekin kamchilik bor uni hozir else o`zini emas else ifdan foydalanib yozaman :
+
+let discount: number;
+let itemCount = 11;
+
+if (itemCount > 0 && itemCount <= 5) {
+  discount = 5; // 5% discount
+} else if (itemCount > 5 && itemCount <= 10) {
+  discount = 10; // 10% discount
+} else if (itemCount > 10) {
+  discount = 15; // 15%
+} else {
+  throw new Error('The number of items cannot be negative!');
+}
+console.log(`Siz ${discount}% chegirma oldingiz. `);
+ ENDI MANTIQ ANCHA YAXSHILANDI
+
+*/
+
+//======== MEETING ============
+
+import mongoose from "mongoose";
+import db from "./server";
+
+// MongoDB
+async function createMember(name: string, age: number) {
+  if (!Number.isInteger(age) || age < 18) {
+    return console.log("Yosh 18 dan kichik yoki noto‘g‘ri!");
+  }
+
+  await db.collection("members").insertOne({
+    name: name,
+    age: age,
+  });
+
+  console.log("Member yaratildi!");
+}
+
+createMember("Rafael", 16); // Error
+createMember("Rafael", 20); // Okay
+
+/*
+Bu ishlaydi. 
+Lekin noto‘g‘ri qiymat kelsa, uni tekshirish logikasini yozish yoki database validation sozlash kerak!!!
+*/
+
+//
+//
+//
+
+/*  Mongoose
+const memberSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  age: { type: Number, min: 18 },
+});
+
+const Member = mongoose.model("Member", memberSchema);
+
+await Member.create({`
+  name: "Rafael",
+  age: 15,
+`});
+
+// Bu safar Mongoose xato beradi, chunki yosh uchun belgilangan talab 18
+
+import dotenv from "dotenv";
+
+dotenv.config();
+
+if (typeof process.env.Is_Admin === "string") {
+  console.log("nega ishlayabdi?");
+} else {
+  console.log("ishga tushdim");
+}
+
+
+//    INTERFACE
+interface Member1 {
+  name: string;
+  age?: number;
+}
+
+interface Admin1 extends Member1 {
+  role: string;
+}
+
+interface Member1 {
+  isMarried: boolean;
+}
+
+
+//    TYPE
+type Member2 = {
+  name: string;
+  age: number;
+};
+
+type Admin2 = Member2 & {
+  role: string;
+};
+
+//
+
+type Person = Record<"name" | "surname", string>;
+
+let key: Person[] = [];
+
+key.push({ name: "Eshmat", surname: "falonchiyev" });
+
+console.log(key);
+
+*/
