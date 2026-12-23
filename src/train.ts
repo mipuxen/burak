@@ -579,3 +579,29 @@ console.log(key);
 //  DI(Dependency. Injection ), MVP(Model View Presenter)
 
 //Design Pattern: Middleware, Decorator
+
+// TASK M: getSquareNumbers
+
+// har bir qator analiz bilan
+
+// Object shakli. Faqat type tekshirish uchun, JS'da yo'qoladi
+interface SquareNumber {
+  number: number; // property nomi: type'i
+  square: number; // majburiy, unutilsa TS xato beradi
+}
+
+// arr: faqat raqamlardan iborat array qabul qiladi
+// SquareNumber[]: shunday objectlardan iborat array qaytaradi
+function getSquareNumbers(arr: number[]): SquareNumber[] {
+  // map har bir elementni olib, yangi array yasaydi
+  return arr.map((num: number): SquareNumber => {
+    // raqamning o'zi va kvadratidan object yasaymiz
+    return { number: num, square: num * num };
+  });
+}
+
+// natijani type'i bilan saqlaymiz
+const result: SquareNumber[] = getSquareNumbers([1, 2, 3]);
+
+console.log(result);
+// [ { number: 1, square: 1 }, { number: 2, square: 4 }, { number: 3, square: 9 } ]
