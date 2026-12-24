@@ -782,27 +782,6 @@ calculate(6, 0, "/") return "Cannot divide by zero"
 // console.log(calculate(6, 3, "/")); // 2
 // console.log(calculate(6, 0, "/")); // Cannot
 
-// Faqat shu 4 ta amal mumkin / Only these 4 operators are allowed
-type Operator = "+" | "-" | "*" | "/";
-
-function calculate(a: number, b: number, operator: Operator): number | string {
-  switch (operator) {
-    case "+":
-      return a + b;
-    case "-":
-      return a - b;
-    case "*":
-      return a * b;
-    case "/":
-      // 0 ga bo'lishni tekshiramiz / Check division by zero
-      if (b === 0) return "Cannot divide by zero";
-      return a / b;
-  }
-}
-
-console.log(calculate(6, 3, "*")); // 18
-console.log(calculate(6, 3, "/")); // 2
-console.log(calculate(6, 0, "/")); // Cannot divide by zero
 /*=================== TASK 6: Oydagi kunlar ===================
 Topshiriq sharti:
 Shunday function yozing, u oy raqamini (1-12) va kabisa yilmi (boolean) qabul qilsin
