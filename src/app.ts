@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path";
 import router from "./router";
+import routerAdmin from "./views/routerAdmin";
 
 // 1 - ENTRANCE
 const app = express();
@@ -14,7 +15,9 @@ app.use(express.json());
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
-// 4-ROUTERS
-app.use("/", router); //middleware design pattern
+// 4-ROUTERS.
+//SSR: EJS
+app.use("/admin", routerAdmin); // SSR:EJS
+app.use("/", router); //middleware design pattern // SPA: REACT
 
 export default app; //module.exports = "app"

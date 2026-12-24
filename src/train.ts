@@ -1,4 +1,66 @@
-console.log("hello world");
+/*=================== MITASK - N ============================
+Topshiriq sharti:
+Shunday function yozing, u string qabul qilsin va string palindrom yani togri oqilganda ham, 
+orqasidan oqilganda ham bir hil oqiladigan soz ekanligini aniqlab boolean qiymat qaytarsin.
+MASALAN: palindromCheck("dad") return true;  palindromCheck("son") return false; */
+
+// Masalaning yechimi:
+function palindromCheck(text: string): boolean {
+  // So'zni teskari aylantiramiz / Reverse the word
+  const reversed: string = text.split("").reverse().join("");
+
+  // Asl so'z bilan solishtiramiz / Compare with the original
+  return text === reversed;
+}
+
+console.log(palindromCheck("dad")); // true
+console.log(palindromCheck("son")); // false
+
+/*=================== MITASK - M ============================
+Topshiriq sharti:
+Shunday function yozing, u raqamlardan tashkil topgan array qabul qilsin 
+va array ichidagi har bir raqam uchun raqamni ozi va hamda osha raqamni kvadratidan tashkil topgan object hosil qilib,
+hosil bolgan objectlarni array ichida qaytarsin.
+MASALAN: getSquareNumbers([1, 2, 3]) return [{number: 1, square: 1}, {number: 2, square: 4}, {number: 3, square: 9}];
+*/
+
+// Masalaning yechimi:
+// interface SquareNumber {
+//   number: number;
+//   square: number;
+// }
+
+// function getSquareNumbers(arr: number[]): SquareNumber[] {
+//   return arr.map((num: number) => ({ number: num, square: num * num }));
+// }
+
+// console.log(getSquareNumbers([1, 2, 3]));
+// console.log(getSquareNumbers([2, 4, 4]));
+// console.log(getSquareNumbers([6, 12, 18]));
+
+/*=================== MITASK - L ============================
+Topshiriq sharti:
+Shunday function yozing, u string qabul qilsin va string ichidagi hamma sozlarni chappasiga yozib va 
+sozlar ketma-ketligini buzmasdan stringni qaytarsin.
+MASALAN: reverseSentence("we like coding!") return "ew ekil !gnidoc";
+*/
+
+// Masalaning yechimi:
+// function reverseSentence(str: string): string {
+//   return str
+//     .split(" ")
+//     .map((word: string) => word.split("").reverse().join(""))
+//     .join(" ");
+// }
+
+// console.log(reverseSentence("we like coding!"));
+// console.log(reverseSentence("21ATIM"));
+// console.log(reverseSentence("Hello world"));
+
+// ikkinchi uslub (MEETINGda qilindi)
+// const reverseSentence = (text: string): string =>
+//   text.split("").reverse().join("").split(" ").reverse().join(" ");
+// console.log(reverseSentence("we like coding!"));
 
 //Compiled Language: JAVA, Golang, C, C++, C#, Rust   ==>  COMPILING & RUNNING
 
@@ -6,73 +68,60 @@ console.log("hello world");
 
 //ERROR
 
-let box: string = "Hello";
-box = "100";
+// let box: string = "Hello";
+// box = "100";
 
 // const counter: number = "hi" // biz buni numberda chiqadi deb string yozsak error beryapti
 
-let stage: number | string = "hello";
-stage = 200;
+// let stage: number | string = "hello";
+// stage = 200;
 
-const pending: boolean = true;
+// const pending: boolean = true;
 
-//INTERFACE
-interface INSONINTERFACE {
-  name: string;
-  age: number;
-  nation: string;
-}
+// //INTERFACE
+// interface INSONINTERFACE {
+//   name: string;
+//   age: number;
+//   nation: string;
+// }
 
-const inson: INSONINTERFACE = {
-  name: "Martin",
-  age: 30,
-  nation: "Australian",
-};
-console.log(inson);
+// const inson: INSONINTERFACE = {
+//   name: "Martin",
+//   age: 30,
+//   nation: "Australian",
+// };
+// console.log(inson);
 
-//TYPE ARRAY
-let skills: (number | string)[]; //number or string degani
-skills = ["Problem Solving", "Software Design", "Programming", 100];
+// //TYPE ARRAY
+// let skills: (number | string)[]; //number or string degani
+// skills = ["Problem Solving", "Software Design", "Programming", 100];
 
-//TYPE CLASS
-class Person {
-  age: number;
-  firstName: string;
-  lastName: string;
+// //TYPE CLASS
+// class Person {
+//   age: number;
+//   firstName: string;
+//   lastName: string;
 
-  constructor(age: number, firstName: string, lastName: string) {
-    this.age = age;
-    this.firstName = firstName;
-    this.lastName = lastName;
-  }
-}
+//   constructor(age: number, firstName: string, lastName: string) {
+//     this.age = age;
+//     this.firstName = firstName;
+//     this.lastName = lastName;
+//   }
+// }
 
-const person1 = new Person(24, "Bruce", "WAYNE");
-
-//
+// const person1 = new Person(24, "Bruce", "WAYNE");
 
 //
-
-//
-
-//
-
-//
-
-//
-
-//
-
 //
 
 //
 
 // MUSTAHKAMLASH: TYPESCRIPT  TUTORIAL saytidagi
 
-console.log("BASIC TYPElari qolganlarini o`rganib chiqaman.(B1~B16)");
-console.log(
-  "MAVZULAR: TypeScript Types, Type Annotations, Type Inference, Number Type, String Type, Boolean Type,Object Type, Array Type, Tuple Types, Union Types, Unknown Type, Any Type, Enum Types, Type Aliases, String Literal Types,Never Type",
-);
+// console.log("BASIC TYPElari qolganlarini o`rganib chiqaman.(B1~B16)");
+// console.log(
+//   "MAVZULAR: TypeScript Types, Type Annotations, Type Inference, Number Type, String Type, Boolean Type,Object Type, Array Type, Tuple Types, Union Types, Unknown Type, Any Type, Enum Types, Type Aliases, String Literal Types,Never Type",
+// );
 
 /* 
 B1)  TypeScript Types :
@@ -176,9 +225,9 @@ console.log(arr)
 */
 
 // B9)  Tuple Types => Use the tuple type to represent a fixed-length array with specific element types.
-let bgColor, headerColor: [number, number, number, number?];
-console.log("bgColor", (bgColor = [0, 255, 255, 0.5]));
-console.log("headerColor", (headerColor = [0, 255, 255]));
+// let bgColor, headerColor: [number, number, number, number?];
+// console.log("bgColor", (bgColor = [0, 255, 255, 0.5]));
+// console.log("headerColor", (headerColor = [0, 255, 255]));
 
 /* B10) Union Types (TypeScript union type)
 Summary: In this tutorial, you will learn about TypeScript union types and how to use them to declare variables that can hold values of different types.
@@ -195,21 +244,21 @@ The TypeScript object type represents all values that are not primitive types. T
 
 bu obyektga uni typelarini yozish uslubi lekin buni interface orqali yasalgandan afzalligi ko`p emas */
 
-let tanishtir: {
-  firstName: string;
-  lastName: string;
-  age: number;
-  jobTitle: string;
-};
+// let tanishtir: {
+//   firstName: string;
+//   lastName: string;
+//   age: number;
+//   jobTitle: string;
+// };
 
-let ishchi: object;
-tanishtir = {
-  firstName: "tony",
-  lastName: "montana",
-  age: 44,
-  jobTitle: "criminal",
-};
-console.log(tanishtir);
+// let ishchi: object;
+// tanishtir = {
+//   firstName: "tony",
+//   lastName: "montana",
+//   age: 44,
+//   jobTitle: "criminal",
+// };
+// console.log(tanishtir);
 
 // bundan interface uslubi yaxshiroq
 
@@ -229,11 +278,11 @@ To call the reduce() method on the result variable,
 you need to use the type assertion to explicitly tell the TypeScript compiler that the type of the result is an array.
 For example:*/
 
-let natija: unknown;
-natija = [1, 2, 3];
+// let natija: unknown;
+// natija = [1, 2, 3];
 
-const total = (natija as number[]).reduce((a: number, b: number) => a + b, 0);
-console.log("natija", total); // 6
+// const total = (natija as number[]).reduce((a: number, b: number) => a + b, 0);
+// console.log("natija", total); // 6
 
 /* In this example, we explicitly tell the TypeScript compiler that the type of the result is an array of numbers (result as number[]).
 Therefore, we can call the reduce() method on the result array without any issues.*/
@@ -242,17 +291,17 @@ Therefore, we can call the reduce() method on the result array without any issue
 In this case, you want to opt out of the type checking and allow the value to pass through the compile-time check.
 To do that you can use the any type. */
 
-function add(a: any, b: any) {
-  if (typeof a === "number" && typeof b === "number") {
-    return a + b;
-  }
-  if (typeof a === "string" && typeof b === "string") {
-    return a.concat(b);
-  }
-  throw new Error("parameter number yoki string bo`lsin");
-}
-console.log(add(45, 423));
-console.log(add("MIT", "A12"));
+// function add(a: any, b: any) {
+//   if (typeof a === "number" && typeof b === "number") {
+//     return a + b;
+//   }
+//   if (typeof a === "string" && typeof b === "string") {
+//     return a.concat(b);
+//   }
+//   throw new Error("parameter number yoki string bo`lsin");
+// }
+// console.log(add(45, 423));
+// console.log(add("MIT", "A12"));
 
 /* B13) Enum Types => An enum is a group of named constant values
 When to use an enum
@@ -260,79 +309,79 @@ When to use an enum
 Have a small set of closely related fixed values.
 And these values are known at compile time.*/
 
-enum Month {
-  Jan,
-  Feb,
-  Mar,
-  Apr,
-  May,
-  Jun,
-  Jul,
-  Aug,
-  Sep,
-  Oct,
-  Nov,
-  Dec,
-}
+// enum Month {
+//   Jan,
+//   Feb,
+//   Mar,
+//   Apr,
+//   May,
+//   Jun,
+//   Jul,
+//   Aug,
+//   Sep,
+//   Oct,
+//   Nov,
+//   Dec,
+// }
 
-function isItSummer(month: Month) {
-  let isSummer: boolean;
-  switch (month) {
-    case Month.Jun:
-    case Month.Jul:
-    case Month.Aug:
-      isSummer = true;
-      break;
-    default:
-      isSummer = false;
-      break;
-  }
-  return isSummer;
-}
+// function isItSummer(month: Month) {
+//   let isSummer: boolean;
+//   switch (month) {
+//     case Month.Jun:
+//     case Month.Jul:
+//     case Month.Aug:
+//       isSummer = true;
+//       break;
+//     default:
+//       isSummer = false;
+//       break;
+//   }
+//   return isSummer;
+// }
 
-console.log(isItSummer(Month.Jun)); // true
-console.log(isItSummer(6)); // true
+// console.log(isItSummer(Month.Jun)); // true
+// console.log(isItSummer(6)); // true
 
-/*B14) Type Aliases
-Intersection Types 
- The following example shows how to create a type alias for the intersection type Personal & Contact: */
-type Personal = {
-  name: string;
-  age: number;
-};
+// /*B14) Type Aliases
+// Intersection Types
+//  The following example shows how to create a type alias for the intersection type Personal & Contact: */
+// type Personal = {
+//   name: string;
+//   age: number;
+// };
 
-type Contact = {
-  email: string;
-  phone: string;
-};
+// type Contact = {
+//   email: string;
+//   phone: string;
+// };
 
-type Candidate = Personal & Contact;
+// type Candidate = Personal & Contact;
 
-let candidate: Candidate = {
-  name: "Bruce",
-  age: 24,
-  email: "email@example.com",
-  phone: "(000)-123-4567",
-};
+// let candidate: Candidate = {
+//   name: "Bruce",
+//   age: 24,
+//   email: "email@example.com",
+//   phone: "(000)-123-4567",
+// };
 
-console.log(candidate);
+// console.log(candidate);
 
 // 21.dec dushanba darsdagini qaytarish
 
 // TYPE INTERFACE
 
-interface PersonType {
-  name: string;
-  age: number;
-  married?: boolean; //OPTIONAL
-}
+// interface PersonType {
+//   name: string;
+//   age: number;
+//   married?: boolean; //OPTIONAL
+// }
 
-const person: PersonType = {
-  name: "Martin",
-  age: 30,
-};
+// const person: PersonType = {
+//   name: "Martin",
+//   age: 30,
+// };
 
-console.log("person", person);
+// console.log("person", person);
 
 /* B15) String Literal Types => o‘zgaruvchiga faqat oldindan belgilangan aniq matn qiymatlarini qabul qilishga ruxsat beradigan type.
 1. Oddiy string va String Literal farqi
@@ -366,11 +415,11 @@ Tasavvur qiling, bir xil type'ni bir nechta o‘zgaruvchida ishlatmoqchisiz. */
 // Kod takrorlanyapti. Keyinchalik qiymatlarni o‘zgartirish ham qiyinlashadi.
 
 // Professional uslub:
-type MyMouseEvent = "click" | "dblclick" | "mouseup" | "mousedown";
+// type MyMouseEvent = "click" | "dblclick" | "mouseup" | "mousedown";
 
-let event1: MyMouseEvent;
-let event2: MyMouseEvent;
-let event3: MyMouseEvent;
+// let event1: MyMouseEvent;
+// let event2: MyMouseEvent;
+// let event3: MyMouseEvent;
 
 /*
 type yordamida qayta foydalanish mumkin bo‘lgan maxsus type yaratdik.
@@ -435,23 +484,23 @@ default:
 
 **Farqi:** `void` qiymat qaytarmaydi, `never` esa hech qachon normal yakunlanmaydi. */
 
-console.log("B1~B16 ENDED");
+// console.log("B1~B16 ENDED");
 
-let discount: number;
-let itemCount = 11;
+// let discount: number;
+// let itemCount = 11;
 
-if (itemCount > 0 && itemCount <= 5) {
-  //If the number of items is less than or equal to 5, the discount is 5%. The statement in the if branch executes.
-  discount = 5;
-} else if (itemCount > 5 && itemCount <= 10) {
-  // If the number of items is less than or equal to 10, the discount is 10%. The statement in the else if branch executes.
-  discount = 10;
-} else {
-  // When the number of items is greater than 10, the discount is 15%. The statement in the else branch executes
-  discount = 15;
-}
+// if (itemCount > 0 && itemCount <= 5) {
+//   //If the number of items is less than or equal to 5, the discount is 5%. The statement in the if branch executes.
+//   discount = 5;
+// } else if (itemCount > 5 && itemCount <= 10) {
+//   // If the number of items is less than or equal to 10, the discount is 10%. The statement in the else if branch executes.
+//   discount = 10;
+// } else {
+//   // When the number of items is greater than 10, the discount is 15%. The statement in the else branch executes
+//   discount = 15;
+// }
 
-console.log(`Siz ${discount}% chegirma oldingiz. `);
+// console.log(`Siz ${discount}% chegirma oldingiz. `);
 
 /* Bu misolda mahsulotlar soni har doim noldan katta deb hisoblanadi. Biroq, mahsulotlar soni noldan kichik yoki 10 dan katta bo‘lsa, 15% chegirma qo‘llaniladi. 
 lekin kamchilik bor uni hozir else o`zini emas else ifdan foydalanib yozaman :
@@ -578,25 +627,25 @@ console.log(key);
 // har bir qator analiz bilan
 
 // Object shakli. Faqat type tekshirish uchun, JS'da yo'qoladi
-interface SquareNumber {
-  number: number; // property nomi: type'i
-  square: number; // majburiy, unutilsa TS xato beradi
-}
+// interface SquareNumber {
+//   number: number; // property nomi: type'i
+//   square: number; // majburiy, unutilsa TS xato beradi
+// }
 
-// arr: faqat raqamlardan iborat array qabul qiladi
-// SquareNumber[]: shunday objectlardan iborat array qaytaradi
-function getSquareNumbers(arr: number[]): SquareNumber[] {
-  // map har bir elementni olib, yangi array yasaydi
-  return arr.map((num: number): SquareNumber => {
-    // raqamning o'zi va kvadratidan object yasaymiz
-    return { number: num, square: num * num };
-  });
-}
+// // arr: faqat raqamlardan iborat array qabul qiladi
+// // SquareNumber[]: shunday objectlardan iborat array qaytaradi
+// function getSquareNumbers(arr: number[]): SquareNumber[] {
+//   // map har bir elementni olib, yangi array yasaydi
+//   return arr.map((num: number): SquareNumber => {
+//     // raqamning o'zi va kvadratidan object yasaymiz
+//     return { number: num, square: num * num };
+//   });
+// }
 
-// natijani type'i bilan saqlaymiz
-const result: SquareNumber[] = getSquareNumbers([1, 2, 3]);
+// // natijani type'i bilan saqlaymiz
+// const result: SquareNumber[] = getSquareNumbers([1, 2, 3]);
 
-console.log(result);
+// console.log(result);
 // [ { number: 1, square: 1 }, { number: 2, square: 4 }, { number: 3, square: 9 } ]
 
 /*
@@ -609,7 +658,7 @@ console.log(result);
   3. Har bir yechimni console.log bilan tekshiring
 */
 
-export {}; // faylni alohida modul qiladi
+// export {}; // faylni alohida modul qiladi
 
 /*#################### 1-DARAJA: if else ####################*/
 
@@ -623,89 +672,89 @@ getTicketPrice(65) return 3000
 getTicketPrice(-2) return -1*/
 
 // Masalaning yechimi:
-function getTicketPrice(age: number): number {
-  if (age < 0) {
-    // manfiy yosh / negative age
-    return -1;
-  } else if (age < 7) {
-    // 0-6 yosh / age 0-6
-    return 0;
-  } else if (age <= 17) {
-    // 7-17 yosh / age 7-17
-    return 5000;
-  } else if (age <= 64) {
-    // 18-64 yosh / age 18-64
-    return 10000;
-  } else {
-    // 65 va katta / 65 and older
-    return 3000;
-  }
-}
+// function getTicketPrice(age: number): number {
+//   if (age < 0) {
+//     // manfiy yosh / negative age
+//     return -1;
+//   } else if (age < 7) {
+//     // 0-6 yosh / age 0-6
+//     return 0;
+//   } else if (age <= 17) {
+//     // 7-17 yosh / age 7-17
+//     return 5000;
+//   } else if (age <= 64) {
+//     // 18-64 yosh / age 18-64
+//     return 10000;
+//   } else {
+//     // 65 va katta / 65 and older
+//     return 3000;
+//   }
+// }
 
-console.log(getTicketPrice(5)); // 0
-console.log(getTicketPrice(17)); // 5000
-console.log(getTicketPrice(65)); // 3000
-console.log(getTicketPrice(-2)); // -1
+// console.log(getTicketPrice(5)); // 0
+// console.log(getTicketPrice(17)); // 5000
+// console.log(getTicketPrice(65)); // 3000
+// console.log(getTicketPrice(-2)); // -1
 
-/*=================== TASK 2: Parol kuchi ===================
-Topshiriq sharti:
-Shunday function yozing, u parolni (string) qabul qilsin va uning kuchini qaytarsin:
-  uzunligi 6 dan kichik                          -> "weak"
-  uzunligi 10 yoki undan katta VA raqami bor     -> "strong"
-  qolgan barcha holatlar                         -> "medium"
-Return type oddiy string emas, literal type bolsin: "weak" | "medium" | "strong"
+// /*=================== TASK 2: Parol kuchi ===================
+// Topshiriq sharti:
+// Shunday function yozing, u parolni (string) qabul qilsin va uning kuchini qaytarsin:
+//   uzunligi 6 dan kichik                          -> "weak"
+//   uzunligi 10 yoki undan katta VA raqami bor     -> "strong"
+//   qolgan barcha holatlar                         -> "medium"
+// Return type oddiy string emas, literal type bolsin: "weak" | "medium" | "strong"
 
-MASALAN:
-checkPassword("abc1")         return "weak"
-checkPassword("abcdefghijkl") return "medium"
-checkPassword("abcdefghij1")  return "strong"
-*/
+// MASALAN:
+// checkPassword("abc1")         return "weak"
+// checkPassword("abcdefghijkl") return "medium"
+// checkPassword("abcdefghij1")  return "strong"
+// */
 
-// Masalaning yechimi:
-// Faqat shu 3 ta qiymat mumkin
-type PasswordStrength = "kuchsiz parol" | "ortacha parol" | "kuchli parol";
+// // Masalaning yechimi:
+// // Faqat shu 3 ta qiymat mumkin
+// type PasswordStrength = "kuchsiz parol" | "ortacha parol" | "kuchli parol";
 
-function checkPassword(password: string): PasswordStrength {
-  // Parolda raqam bormi? / Does it contain a digit?
-  const hasNumber: boolean = /\d/.test(password);
+// function checkPassword(password: string): PasswordStrength {
+//   // Parolda raqam bormi? / Does it contain a digit?
+//   const hasNumber: boolean = /\d/.test(password);
 
-  if (password.length < 6) return "kuchsiz parol";
-  if (password.length >= 10 && hasNumber) return "kuchli parol";
-  return "ortacha parol";
-}
+//   if (password.length < 6) return "kuchsiz parol";
+//   if (password.length >= 10 && hasNumber) return "kuchli parol";
+//   return "ortacha parol";
+// }
 
-console.log(checkPassword("abc1")); // kuchsiz parol
-console.log(checkPassword("abcdefghijkl")); // ortacha parol
-console.log(checkPassword("abcdefghij1")); // kuchli parol
+// console.log(checkPassword("abc1")); // kuchsiz parol
+// console.log(checkPassword("abcdefghijkl")); // ortacha parol
+// console.log(checkPassword("abcdefghij1")); // kuchli parol
 
-/*=================== TASK 3: Qiymatni tasvirlash ===================
-Topshiriq sharti:
-Shunday function yozing, u string | number | boolean qabul qilsin va type'iga qarab string qaytarsin:
-  string  -> "text: <uzunligi>"
-  number  -> "even" (juft) yoki "odd" (toq)
-  boolean -> "yes" yoki "no"
+// /*=================== TASK 3: Qiymatni tasvirlash ===================
+// Topshiriq sharti:
+// Shunday function yozing, u string | number | boolean qabul qilsin va type'iga qarab string qaytarsin:
+//   string  -> "text: <uzunligi>"
+//   number  -> "even" (juft) yoki "odd" (toq)
+//   boolean -> "yes" yoki "no"
 
-MASALAN:
-describeValue("hello") return "text: 5"
-describeValue(7)       return "odd"
-describeValue(true)    return "yes"
-*/
+// MASALAN:
+// describeValue("hello") return "text: 5"
+// describeValue(7)       return "odd"
+// describeValue(true)    return "yes"
+// */
 
-// Masalaning yechimi:
-function describeValue(value: string | number | boolean): string {
-  // Bu yerda value
-  if (typeof value === "string") return `text: ${value.length}`;
+// // Masalaning yechimi:
+// function describeValue(value: string | number | boolean): string {
+//   // Bu yerda value
+//   if (typeof value === "string") return `text: ${value.length}`;
 
-  // Bu yerda value: number
-  if (typeof value === "number") return value % 2 === 0 ? "even" : "odd";
+//   // Bu yerda value: number
+//   if (typeof value === "number") return value % 2 === 0 ? "even" : "odd";
 
-  // Faqat boolean qoldi
-  return value ? "yes" : "no";
-}
+//   // Faqat boolean qoldi
+//   return value ? "yes" : "no";
+// }
 
-console.log(describeValue("hello")); // text: 5
-console.log(describeValue(7)); // odd
-console.log(describeValue(true)); // yes
+// console.log(describeValue("hello")); // text: 5
+// console.log(describeValue(7)); // odd
+// console.log(describeValue(true)); // yes
 
 /*#################### 2-DARAJA: switch case ####################*/
 
@@ -723,27 +772,27 @@ getStatusMessage(OrderStatus.Shipped) return "On the way"
 */
 
 // Masalaning yechimi:
-enum OrderStatus {
-  Pending = "Pending",
-  Paid = "PAID",
-  Shipped = "SHIPPED",
-  Delivered = "DELIVERED",
-}
+// enum OrderStatus {
+//   Pending = "Pending",
+//   Paid = "PAID",
+//   Shipped = "SHIPPED",
+//   Delivered = "DELIVERED",
+// }
 
-function getStatusMessage(status: OrderStatus): string {
-  switch (status) {
-    case OrderStatus.Pending:
-      return "waiting for payment";
-    case OrderStatus.Paid:
-      return "Preparing for your order";
-    case OrderStatus.Shipped:
-      return "on the way";
-    case OrderStatus.Delivered:
-      return "Completed";
-  }
-}
+// function getStatusMessage(status: OrderStatus): string {
+//   switch (status) {
+//     case OrderStatus.Pending:
+//       return "waiting for payment";
+//     case OrderStatus.Paid:
+//       return "Preparing for your order";
+//     case OrderStatus.Shipped:
+//       return "on the way";
+//     case OrderStatus.Delivered:
+//       return "Completed";
+//   }
+// }
 
-console.log(getStatusMessage(OrderStatus.Shipped));
+// console.log(getStatusMessage(OrderStatus.Shipped));
 
 /*=================== TASK 5: Kalkulyator ===================
 Topshiriq sharti:
