@@ -1,6 +1,6 @@
 import express from "express";
 const router = express.Router();
-import restaurantController from "../controllers/restaurant.controller";
+import restaurantController from "./controllers/restaurant.controller";
 
 router.get("/", restaurantController.goHome);
 

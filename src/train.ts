@@ -1,3 +1,17 @@
+/* Project stanards:
+-Logging standars 
+-Naming standars
+ function, method, variable => CAMEL case => goHome
+ class => PASCAL case => MemberService
+ folder => KEBAB case 
+ css => SNAKE case => button_style
+
+
+ -Erorr handlings 
+ 
+
+*/
+
 /*=================== MITASK - N ============================
 Topshiriq sharti:
 Shunday function yozing, u string qabul qilsin va string palindrom yani togri oqilganda ham, 
