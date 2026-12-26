@@ -8,9 +8,14 @@
 
 
  -Erorr handlings 
- 
 
 */
+
+/*
+(Traditional) API
+ Rest API 
+ GrapQL API
+ (RPC, GPRS) */
 
 /*=================== MITASK - N ============================
 Topshiriq sharti:
