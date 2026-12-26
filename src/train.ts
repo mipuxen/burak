@@ -1,3 +1,50 @@
+/*=================== MITASK - O ============================
+Topshiriq sharti:
+Shunday function yozing va u har xil qiymatlardan iborat array qabul qilsin.
+Va array ichidagi sonlar yig'indisini hisoblab chiqgan javobni qaytarsin
+MASALAN: calculateSumOfNumbers([10, "10", {son: 10}, true, 35]); return 45
+Yuqoridagi misolda array tarkibida faqatgina ikkita yagona son mavjud bular 10 hamda 35
+Qolganlari nested bo'lib yoki type'lari number emas. */
+
+// Masalaning yechimi:
+function calculateSumOfNumbers(arr: unknown[]): number {
+  let sum = 0;
+
+  for (const item of arr) {
+    if (typeof item === "number") {
+      sum += item;
+    }
+  }
+
+  return sum;
+}
+
+console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
+console.log(calculateSumOfNumbers(["30", { son: 5 }, false, 9, 9]));
+
+/* IZOH:
+1. function calculateSumOfNumbers(arr: unknown[]): number
+   => Funksiya arr nomli array qabul qiladi.
+      unknown[] - ichida har xil type'dagi qiymatlar bo'lishi mumkin.
+      : number - funksiya son qaytaradi.
+2. let sum = 0
+   => Yig'indi saqlanadigan o'zgaruvchi, 0 dan boshlanadi.
+      Qiymati o'zgargani uchun let yozdik.
+3. for (const item of arr)
+   => Array ichidagi qiymatlarni birma-bir olamiz. Har biri item deb nomlanadi.
+4. if (typeof item === "number")
+   => Qiymatning type'i number ekanini tekshiramiz.
+      String, object va boolean o'tmaydi.
+5. sum += item
+   => Son bo'lsa, yig'indiga qo'shamiz. Bu sum = sum + item degani.
+6. return sum
+   => Loop tugagach, tayyor yig'indini qaytaramiz.
+7. console.log(...) birinchisi
+   => 10 + 35 = 45. "10", { son: 10 } va true qo'shilmaydi.
+8. console.log(...) ikkinchisi
+   => 9 + 9 = 18. "30", { son: 5 } va false qo'shilmaydi.
+*/
+
 /* Project stanards:
 -Logging standars 
 -Naming standars
@@ -24,16 +71,16 @@ orqasidan oqilganda ham bir hil oqiladigan soz ekanligini aniqlab boolean qiymat
 MASALAN: palindromCheck("dad") return true;  palindromCheck("son") return false; */
 
 // Masalaning yechimi:
-function palindromCheck(text: string): boolean {
-  // So'zni teskari aylantiramiz / Reverse the word
-  const reversed: string = text.split("").reverse().join("");
+// function palindromCheck(text: string): boolean {
+//   // So'zni teskari aylantiramiz / Reverse the word
+//   const reversed: string = text.split("").reverse().join("");
 
-  // Asl so'z bilan solishtiramiz / Compare with the original
-  return text === reversed;
-}
+//   // Asl so'z bilan solishtiramiz / Compare with the original
+//   return text === reversed;
+// }
 
-console.log(palindromCheck("dad")); // true
-console.log(palindromCheck("son")); // false
+// console.log(palindromCheck("dad")); // true
+// console.log(palindromCheck("son")); // false
 
 /*=================== MITASK - M ============================
 Topshiriq sharti:
