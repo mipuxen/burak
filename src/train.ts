@@ -1,3 +1,37 @@
+/*=================== MITASK - P ============================
+Topshiriq sharti:
+Parametr sifatida yagona object qabul qiladigan function yozing.
+Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
+MASALAN: objectToArray({a: 10, b: 20}) return [['a', 10], ['b', 20]] */
+
+// Masalaning yechimi:
+function objectToArray(obj: object): [string, unknown][] {
+  const result = Object.entries(obj);
+
+  return result;
+}
+
+console.log(objectToArray({ a: 10, b: 20 }));
+console.log(objectToArray({ name: "Bruce", age: 25, isStudent: true }));
+
+/* IZOH:
+1. function objectToArray(obj: object): [string, unknown][]
+   => Funksiya obj nomli bitta object qabul qiladi.
+      [string, unknown] - bitta juftlik: key doim string, value har xil type bo'lishi mumkin.
+      Oxiridagi [] - shunday juftliklardan iborat array, ya'ni nested array qaytadi.
+2. const result = Object.entries(obj)
+   => Object.entries() objectning har bir key va value'sini [key, value] qilib beradi
+      va hammasini bitta array ichiga yig'adi.
+      result qayta o'zgarmagani uchun const yozdik.
+3. return result
+   => Tayyor nested arrayni qaytaramiz.
+4. console.log(...) birinchisi
+   => [['a', 10], ['b', 20]]
+5. console.log(...) ikkinchisi
+   => [['name', 'Bruce'], ['age', 25], ['isStudent', true]]
+      Value string, number yoki boolean bo'lsa ham ishlaydi.
+*/
+
 /*=================== MITASK - O ============================
 Topshiriq sharti:
 Shunday function yozing va u har xil qiymatlardan iborat array qabul qilsin.
@@ -7,20 +41,20 @@ Yuqoridagi misolda array tarkibida faqatgina ikkita yagona son mavjud bular 10 h
 Qolganlari nested bo'lib yoki type'lari number emas. */
 
 // Masalaning yechimi:
-function calculateSumOfNumbers(arr: unknown[]): number {
-  let sum = 0;
+// function calculateSumOfNumbers(arr: unknown[]): number {
+//   let sum = 0;
 
-  for (const item of arr) {
-    if (typeof item === "number") {
-      sum += item;
-    }
-  }
+//   for (const item of arr) {
+//     if (typeof item === "number") {
+//       sum += item;
+//     }
+//   }
 
-  return sum;
-}
+//   return sum;
+// }
 
-console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
-console.log(calculateSumOfNumbers(["30", { son: 5 }, false, 9, 9]));
+// console.log(calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]));
+// console.log(calculateSumOfNumbers(["30", { son: 5 }, false, 9, 9]));
 
 /* IZOH:
 1. function calculateSumOfNumbers(arr: unknown[]): number
@@ -874,24 +908,24 @@ calculate(6, 0, "/") return "Cannot divide by zero"
 */
 
 // Masalaning yechimi:
-type Operator = "+" | "-" | "*" | "/";
+// type Operator = "+" | "-" | "*" | "/";
 
-function calculate(a: number, b: number, operator: Operator): number | string {
-  switch (operator) {
-    case "+":
-      return a + b;
-    case "-":
-      return a - b;
-    case "*":
-      return a * b;
-    case "/":
-      return b === 0 ? "Cannot divide by zero" : a / b;
-  }
-}
+// function calculate(a: number, b: number, operator: Operator): number | string {
+//   switch (operator) {
+//     case "+":
+//       return a + b;
+//     case "-":
+//       return a - b;
+//     case "*":
+//       return a * b;
+//     case "/":
+//       return b === 0 ? "Cannot divide by zero" : a / b;
+//   }
+// }
 
-console.log(calculate(6, 3, "*")); // 18
-console.log(calculate(6, 3, "/")); // 2
-console.log(calculate(6, 0, "/")); // "Cannot divide by zero"
+// console.log(calculate(6, 3, "*")); // 18
+// console.log(calculate(6, 3, "/")); // 2
+// console.log(calculate(6, 0, "/")); // "Cannot divide by zero"
 
 /* IZOH:
 1. type Operator => literal union: faqat shu 4 ta belgidan biri bo'lishi mumkin. calculate(6, 3, "%") yozsangiz, TS kod ishlamasdan oldin xato beradi
@@ -916,32 +950,32 @@ getDaysInMonth(13, false) return null
 */
 
 // Masalaning yechimi:
-function getDaysInMonth(month: number, isLeap: boolean): number | null {
-  switch (month) {
-    case 2:
-      return isLeap ? 29 : 28;
-    case 4:
-    case 6:
-    case 9:
-    case 11:
-      return 30;
-    case 1:
-    case 3:
-    case 5:
-    case 7:
-    case 8:
-    case 10:
-    case 12:
-      return 31;
-    default:
-      return null;
-  }
-}
+// function getDaysInMonth(month: number, isLeap: boolean): number | null {
+//   switch (month) {
+//     case 2:
+//       return isLeap ? 29 : 28;
+//     case 4:
+//     case 6:
+//     case 9:
+//     case 11:
+//       return 30;
+//     case 1:
+//     case 3:
+//     case 5:
+//     case 7:
+//     case 8:
+//     case 10:
+//     case 12:
+//       return 31;
+//     default:
+//       return null;
+//   }
+// }
 
-console.log(getDaysInMonth(4, false)); // 30
-console.log(getDaysInMonth(2, true)); // 29
-console.log(getDaysInMonth(2, false)); // 28
-console.log(getDaysInMonth(13, false)); // null
+// console.log(getDaysInMonth(4, false)); // 30
+// console.log(getDaysInMonth(2, true)); // 29
+// console.log(getDaysInMonth(2, false)); // 28
+// console.log(getDaysInMonth(13, false)); // null
 
 /* IZOH:
 1. month: number, isLeap: boolean => oy raqami va kabisa yilmi (true/false)
@@ -968,20 +1002,20 @@ countVowels("xyz")        return 0
 */
 
 // Masalaning yechimi:
-function countVowels(text: string): number {
-  const vowels = "aeiou";
-  let count = 0;
+// function countVowels(text: string): number {
+//   const vowels = "aeiou";
+//   let count = 0;
 
-  for (const letter of text.toLowerCase()) {
-    if (vowels.includes(letter)) count++;
-  }
+//   for (const letter of text.toLowerCase()) {
+//     if (vowels.includes(letter)) count++;
+//   }
 
-  return count;
-}
+//   return count;
+// }
 
-console.log(countVowels("TypeScript")); // 2
-console.log(countVowels("AEIOU")); // 5
-console.log(countVowels("xyz")); // 0
+// console.log(countVowels("TypeScript")); // 2
+// console.log(countVowels("AEIOU")); // 5
+// console.log(countVowels("xyz")); // 0
 
 /* IZOH:
 1. text: string => string qabul qiladi, : number => son qaytaradi
@@ -1005,23 +1039,23 @@ getWordLengths([])               return []
 */
 
 // Masalaning yechimi:
-type WordLength = {
-  word: string;
-  length: number;
-};
+// type WordLength = {
+//   word: string;
+//   length: number;
+// };
 
-function getWordLengths(words: string[]): WordLength[] {
-  const result: WordLength[] = [];
+// function getWordLengths(words: string[]): WordLength[] {
+//   const result: WordLength[] = [];
 
-  for (const word of words) {
-    result.push({ word: word, length: word.length });
-  }
+//   for (const word of words) {
+//     result.push({ word: word, length: word.length });
+//   }
 
-  return result;
-}
+//   return result;
+// }
 
-console.log(getWordLengths(["cat", "house"])); // [{ word: "cat", length: 3 }, { word: "house", length: 5 }]
-console.log(getWordLengths([])); // []
+// console.log(getWordLengths(["cat", "house"])); // [{ word: "cat", length: 3 }, { word: "house", length: 5 }]
+// console.log(getWordLengths([])); // []
 
 /* IZOH:
 1. type WordLength => type alias: object ichida word (string) va length (number) bo'lishi shart
@@ -1048,21 +1082,21 @@ fizzBuzz(15) ning oxirgi elementi "FizzBuzz"
 */
 
 // Masalaning yechimi:
-function fizzBuzz(n: number): (number | string)[] {
-  const result: (number | string)[] = [];
+// function fizzBuzz(n: number): (number | string)[] {
+//   const result: (number | string)[] = [];
 
-  for (let i = 1; i <= n; i++) {
-    if (i % 3 === 0 && i % 5 === 0) result.push("FizzBuzz");
-    else if (i % 3 === 0) result.push("Fizz");
-    else if (i % 5 === 0) result.push("Buzz");
-    else result.push(i);
-  }
+//   for (let i = 1; i <= n; i++) {
+//     if (i % 3 === 0 && i % 5 === 0) result.push("FizzBuzz");
+//     else if (i % 3 === 0) result.push("Fizz");
+//     else if (i % 5 === 0) result.push("Buzz");
+//     else result.push(i);
+//   }
 
-  return result;
-}
+//   return result;
+// }
 
-console.log(fizzBuzz(5)); // [1, 2, "Fizz", 4, "Buzz"]
-console.log(fizzBuzz(15)[14]); // "FizzBuzz"
+// console.log(fizzBuzz(5)); // [1, 2, "Fizz", 4, "Buzz"]
+// console.log(fizzBuzz(15)[14]); // "FizzBuzz"
 
 /* IZOH:
 1. (number | string)[] => array ichida ham son, ham string bo'lishi mumkin (union type). Qavs shart: number | string[] desangiz "son yoki string'lar array'i" degani bo'lib qoladi
@@ -1087,23 +1121,23 @@ findMinMax([])            return null
 */
 
 // Masalaning yechimi:
-function findMinMax(numbers: number[]): [number, number] | null {
-  if (numbers.length === 0) return null;
+// function findMinMax(numbers: number[]): [number, number] | null {
+//   if (numbers.length === 0) return null;
 
-  let min = numbers[0];
-  let max = numbers[0];
+//   let min = numbers[0];
+//   let max = numbers[0];
 
-  for (const num of numbers) {
-    if (num < min) min = num;
-    if (num > max) max = num;
-  }
+//   for (const num of numbers) {
+//     if (num < min) min = num;
+//     if (num > max) max = num;
+//   }
 
-  return [min, max];
-}
+//   return [min, max];
+// }
 
-console.log(findMinMax([4, -2, 9, 1])); // [-2, 9]
-console.log(findMinMax([-5, -3])); // [-5, -3]
-console.log(findMinMax([])); // null
+// console.log(findMinMax([4, -2, 9, 1])); // [-2, 9]
+// console.log(findMinMax([-5, -3])); // [-5, -3]
+// console.log(findMinMax([])); // null
 
 /* IZOH:
 1. [number, number] | null => tuple: aynan 2 ta sondan iborat array, yoki null. number[] esa istalgancha son degani
@@ -1126,18 +1160,18 @@ sumOnlyNumbers(["a", "b"])               return 0
 */
 
 // Masalaning yechimi:
-function sumOnlyNumbers(items: unknown[]): number {
-  let sum = 0;
+// function sumOnlyNumbers(items: unknown[]): number {
+//   let sum = 0;
 
-  for (const item of items) {
-    if (typeof item === "number") sum += item;
-  }
+//   for (const item of items) {
+//     if (typeof item === "number") sum += item;
+//   }
 
-  return sum;
-}
+//   return sum;
+// }
 
-console.log(sumOnlyNumbers([1, "5", true, 10, null])); // 11
-console.log(sumOnlyNumbers(["a", "b"])); // 0
+// console.log(sumOnlyNumbers([1, "5", true, 10, null])); // 11
+// console.log(sumOnlyNumbers(["a", "b"])); // 0
 
 /* IZOH:
 1. items: unknown[] => ichida istalgan tipdagi elementlar bo'lishi mumkin bo'lgan array
@@ -1160,18 +1194,18 @@ isPalindrome("hello") return false
 */
 
 // Masalaning yechimi:
-function isPalindrome(text: string): boolean {
-  const word = text.toLowerCase();
+// function isPalindrome(text: string): boolean {
+//   const word = text.toLowerCase();
 
-  for (let i = 0; i < word.length / 2; i++) {
-    if (word[i] !== word[word.length - 1 - i]) return false;
-  }
+//   for (let i = 0; i < word.length / 2; i++) {
+//     if (word[i] !== word[word.length - 1 - i]) return false;
+//   }
 
-  return true;
-}
+//   return true;
+// }
 
-console.log(isPalindrome("Level")); // true
-console.log(isPalindrome("hello")); // false
+// console.log(isPalindrome("Level")); // true
+// console.log(isPalindrome("hello")); // false
 
 /* IZOH:
 1. text.toLowerCase() => "Level" ni "level" qiladi, katta-kichik harf farqi yo'qoladi
