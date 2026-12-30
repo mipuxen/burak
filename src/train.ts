@@ -1,3 +1,32 @@
+console.log("======== train.ts is running MITASK P =========\n");
+
+/*Topshiriq sharti:
+Parametr sifatida yagona object qabul qiladigan function yozing.
+Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
+MASALAN: objectToArray({a: 10, b: 20}) return [['a', 10], ['b', 20]] */
+
+// Masalaning yechimi:
+function objectToArray(obj: Record<string, unknown>): [string, unknown][] {
+  return Object.entries(obj);
+}
+
+console.log(objectToArray({ a: 10, b: 20 }));
+console.log(objectToArray({ x: { y: 1 }, z: [2, 3] }));
+
+/* IZOH: MEETINGDA yechildi
+1. obj: Record<string, unknown>
+   => Key'lari string, value'lari har xil type bo'lgan bitta object qabul qiladi.
+2. [string, unknown][]
+   => [key, value] juftliklaridan iborat nested array qaytaradi.
+3. Object.entries(obj)
+   => Har bir key va value'ni [key, value] qilib, bitta array ichiga yig'adi.
+4. Birinchi natija
+   => [['a', 10], ['b', 20]]
+5. Ikkinchi natija
+   => [['x', { y: 1 }], ['z', [2, 3]]]
+      Faqat birinchi qavat aylanadi, ichkaridagi object o'zgarmaydi.
+*/
+
 /*=================== MITASK - P ============================
 Topshiriq sharti:
 Parametr sifatida yagona object qabul qiladigan function yozing.
@@ -5,14 +34,14 @@ Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
 MASALAN: objectToArray({a: 10, b: 20}) return [['a', 10], ['b', 20]] */
 
 // Masalaning yechimi:
-function objectToArray(obj: object): [string, unknown][] {
-  const result = Object.entries(obj);
+// function objectToArray(obj: object): [string, unknown][] {
+//   const result = Object.entries(obj);
 
-  return result;
-}
+//   return result;
+// }
 
-console.log(objectToArray({ a: 10, b: 20 }));
-console.log(objectToArray({ name: "Bruce", age: 25, isStudent: true }));
+// console.log(objectToArray({ a: 10, b: 20 }));
+// console.log(objectToArray({ name: "Bruce", age: 25, isStudent: true }));
 
 /* IZOH:
 1. function objectToArray(obj: object): [string, unknown][]
