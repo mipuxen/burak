@@ -874,28 +874,33 @@ calculate(6, 0, "/") return "Cannot divide by zero"
 */
 
 // Masalaning yechimi:
-//faqat shu 4 ta amal mumkin
-// type Operator = "+" | "-" | "*" | "/";
+type Operator = "+" | "-" | "*" | "/";
 
-// function calculate(a: number, b: number, operator: Operator): number | string {
-//   switch (operator) {
-//     case "+":
-//       return a + b;
-//     case "-":
-//       return a - b;
-//     case "*":
-//       return a * b;
-//     case "/":
-//       return a / b;
+function calculate(a: number, b: number, operator: Operator): number | string {
+  switch (operator) {
+    case "+":
+      return a + b;
+    case "-":
+      return a - b;
+    case "*":
+      return a * b;
+    case "/":
+      return b === 0 ? "Cannot divide by zero" : a / b;
+  }
+}
 
-//       if (b === 0) return "cannot divide by zero";
-//       return a / b;
-//   }
-// }
+console.log(calculate(6, 3, "*")); // 18
+console.log(calculate(6, 3, "/")); // 2
+console.log(calculate(6, 0, "/")); // "Cannot divide by zero"
 
-// console.log(calculate(6, 3, "*")); // 18
-// console.log(calculate(6, 3, "/")); // 2
-// console.log(calculate(6, 0, "/")); // Cannot
+/* IZOH:
+1. type Operator => literal union: faqat shu 4 ta belgidan biri bo'lishi mumkin. calculate(6, 3, "%") yozsangiz, TS kod ishlamasdan oldin xato beradi
+2. number | string => return type: odatda son qaytadi, 0 ga bo'linganda esa matn. Shuning uchun ikkalasi ham yoziladi
+3. switch (operator) => amalga qarab kerakli case ishlaydi
+4. b === 0 ? ... : a / b => bo'lishdan oldin 0 ni tekshiradi. Tekshirilmasa JS xato bermaydi, 6 / 0 Infinity qaytaradi
+5. break kerak emas => har bir case'da return bor, u functionni to'xtatadi
+6. default kerak emas => TS 4 ta variantning hammasi yozilganini biladi (strict rejimda)
+*/
 
 /*=================== TASK 6: Oydagi kunlar ===================
 Topshiriq sharti:
@@ -911,6 +916,43 @@ getDaysInMonth(13, false) return null
 */
 
 // Masalaning yechimi:
+function getDaysInMonth(month: number, isLeap: boolean): number | null {
+  switch (month) {
+    case 2:
+      return isLeap ? 29 : 28;
+    case 4:
+    case 6:
+    case 9:
+    case 11:
+      return 30;
+    case 1:
+    case 3:
+    case 5:
+    case 7:
+    case 8:
+    case 10:
+    case 12:
+      return 31;
+    default:
+      return null;
+  }
+}
+
+console.log(getDaysInMonth(4, false)); // 30
+console.log(getDaysInMonth(2, true)); // 29
+console.log(getDaysInMonth(2, false)); // 28
+console.log(getDaysInMonth(13, false)); // null
+
+/* IZOH:
+1. month: number, isLeap: boolean => oy raqami va kabisa yilmi (true/false)
+2. : number | null => function yo son, yo null qaytaradi
+3. switch (month) => oy raqamini case'lar bilan solishtiradi
+4. case 2 => fevral: kabisa bo'lsa 29, bo'lmasa 28 (ternary operator)
+5. case 4, 6, 9, 11 => return yozilmagan case keyingisiga tushib ketadi (fall-through), shuning uchun 4 ta oyga bitta return 30 yetadi
+6. case 1, 3, 5, 7, 8, 10, 12 => xuddi shu usulda 7 ta oyga bitta return 31
+7. default => 1-12 dan boshqa har qanday son uchun null
+8. break kerak emas => return functionni o'zi to'xtatadi
+*/
 
 /*#################### 3-DARAJA: for ####################*/
 
@@ -926,6 +968,30 @@ countVowels("xyz")        return 0
 */
 
 // Masalaning yechimi:
+function countVowels(text: string): number {
+  const vowels = "aeiou";
+  let count = 0;
+
+  for (const letter of text.toLowerCase()) {
+    if (vowels.includes(letter)) count++;
+  }
+
+  return count;
+}
+
+console.log(countVowels("TypeScript")); // 2
+console.log(countVowels("AEIOU")); // 5
+console.log(countVowels("xyz")); // 0
+
+/* IZOH:
+1. text: string => string qabul qiladi, : number => son qaytaradi
+2. const vowels = "aeiou" => qidiriladigan unli harflar
+3. let count = 0 => hisoblagich, function ichida turadi, shunda har chaqiruvda 0 dan boshlanadi
+4. text.toLowerCase() => hammasini kichik harfga o'tkazadi, shuning uchun "A" va "a" bir xil sanaladi
+5. for...of => string'ni bittadan harf qilib aylanadi
+6. vowels.includes(letter) => harf unlilar ichida bo'lsa true, shunda count bittaga oshadi
+7. return count => loop tugagandan keyin natijani qaytaradi (loop ichida yozilsa, birinchi harfdayoq to'xtab qoladi)
+*/
 
 /*=================== TASK 8: Sozlar uzunligi ===================
 Topshiriq sharti:
@@ -939,6 +1005,34 @@ getWordLengths([])               return []
 */
 
 // Masalaning yechimi:
+type WordLength = {
+  word: string;
+  length: number;
+};
+
+function getWordLengths(words: string[]): WordLength[] {
+  const result: WordLength[] = [];
+
+  for (const word of words) {
+    result.push({ word: word, length: word.length });
+  }
+
+  return result;
+}
+
+console.log(getWordLengths(["cat", "house"])); // [{ word: "cat", length: 3 }, { word: "house", length: 5 }]
+console.log(getWordLengths([])); // []
+
+/* IZOH:
+1. type WordLength => type alias: object ichida word (string) va length (number) bo'lishi shart
+2. words: string[] => string'lardan iborat array qabul qiladi
+3. : WordLength[] => shu tipdagi object'lar array'ini qaytaradi
+4. const result: WordLength[] = [] => natija yig'iladigan bo'sh array, tipi yozilgani uchun noto'g'ri object qo'shsangiz TS xato beradi
+5. for...of => so'zlarni bittadan aylanadi
+6. result.push({...}) => har bir so'z uchun yangi object yasab, array oxiriga qo'shadi
+7. word.length => so'zdagi harflar soni
+8. return result => bo'sh array kelsa loop umuman ishlamaydi va [] qaytadi
+*/
 
 /*=================== TASK 9: FizzBuzz ===================
 Topshiriq sharti:
@@ -954,6 +1048,32 @@ fizzBuzz(15) ning oxirgi elementi "FizzBuzz"
 */
 
 // Masalaning yechimi:
+function fizzBuzz(n: number): (number | string)[] {
+  const result: (number | string)[] = [];
+
+  for (let i = 1; i <= n; i++) {
+    if (i % 3 === 0 && i % 5 === 0) result.push("FizzBuzz");
+    else if (i % 3 === 0) result.push("Fizz");
+    else if (i % 5 === 0) result.push("Buzz");
+    else result.push(i);
+  }
+
+  return result;
+}
+
+console.log(fizzBuzz(5)); // [1, 2, "Fizz", 4, "Buzz"]
+console.log(fizzBuzz(15)[14]); // "FizzBuzz"
+
+/* IZOH:
+1. (number | string)[] => array ichida ham son, ham string bo'lishi mumkin (union type). Qavs shart: number | string[] desangiz "son yoki string'lar array'i" degani bo'lib qoladi
+2. const result = [] => natija yig'iladigan bo'sh array
+3. let i = 1; i <= n => 1 dan boshlanadi va n ning o'zi ham kiradi
+4. i % 3 === 0 => % bo'lishdan qolgan qoldiq, 0 bo'lsa son qoldiqsiz bo'linadi
+5. && sharti BIRINCHI turadi => aks holda 15 "Fizz" shartiga tushib qoladi va "FizzBuzz" hech qachon chiqmaydi
+6. else if => faqat bitta shart ishlaydi, qolganlari tekshirilmaydi
+7. else result.push(i) => hech biriga bo'linmasa sonning o'zi (number) qo'shiladi
+8. fizzBuzz(15)[14] => index 0 dan boshlanadi, shuning uchun 15-element index 14 da
+*/
 
 /*=================== TASK 10: Eng kichik va eng katta ===================
 Topshiriq sharti:
@@ -967,6 +1087,33 @@ findMinMax([])            return null
 */
 
 // Masalaning yechimi:
+function findMinMax(numbers: number[]): [number, number] | null {
+  if (numbers.length === 0) return null;
+
+  let min = numbers[0];
+  let max = numbers[0];
+
+  for (const num of numbers) {
+    if (num < min) min = num;
+    if (num > max) max = num;
+  }
+
+  return [min, max];
+}
+
+console.log(findMinMax([4, -2, 9, 1])); // [-2, 9]
+console.log(findMinMax([-5, -3])); // [-5, -3]
+console.log(findMinMax([])); // null
+
+/* IZOH:
+1. [number, number] | null => tuple: aynan 2 ta sondan iborat array, yoki null. number[] esa istalgancha son degani
+2. numbers.length === 0 => array bo'sh bo'lsa darrov null qaytaradi, pastdagi kod ishlamaydi
+3. let min = numbers[0], max = numbers[0] => boshlanishiga birinchi elementni olamiz
+4. 0 dan boshlash XATO => [-5, -3] da max 0 bo'lib qolardi, lekin array ichida 0 yo'q
+5. num < min => undan kichik son topilsa, min yangilanadi
+6. num > max => undan katta son topilsa, max yangilanadi
+7. return [min, max] => tartib muhim: avval min, keyin max
+*/
 
 /*=================== TASK 11: Faqat raqamlar yigindisi ===================
 Topshiriq sharti:
@@ -979,6 +1126,27 @@ sumOnlyNumbers(["a", "b"])               return 0
 */
 
 // Masalaning yechimi:
+function sumOnlyNumbers(items: unknown[]): number {
+  let sum = 0;
+
+  for (const item of items) {
+    if (typeof item === "number") sum += item;
+  }
+
+  return sum;
+}
+
+console.log(sumOnlyNumbers([1, "5", true, 10, null])); // 11
+console.log(sumOnlyNumbers(["a", "b"])); // 0
+
+/* IZOH:
+1. items: unknown[] => ichida istalgan tipdagi elementlar bo'lishi mumkin bo'lgan array
+2. unknown va any farqi => any'da TS hech narsani tekshirmaydi, unknown'da esa tipini tekshirmaguningizcha ishlatishga ruxsat bermaydi
+3. let sum = 0 => yig'indi 0 dan boshlanadi, son topilmasa shu 0 qaytadi
+4. typeof item === "number" => type narrowing: if ichida TS endi item'ni number deb biladi, shuning uchun qo'shish mumkin
+5. "5" => typeof "string", true => "boolean", null => "object", shuning uchun ular hisobga kirmaydi
+6. sum += item => sum = sum + item degani
+*/
 
 /*=================== TASK 12: Palindrom ===================
 Topshiriq sharti:
@@ -992,6 +1160,30 @@ isPalindrome("hello") return false
 */
 
 // Masalaning yechimi:
+function isPalindrome(text: string): boolean {
+  const word = text.toLowerCase();
+
+  for (let i = 0; i < word.length / 2; i++) {
+    if (word[i] !== word[word.length - 1 - i]) return false;
+  }
+
+  return true;
+}
+
+console.log(isPalindrome("Level")); // true
+console.log(isPalindrome("hello")); // false
+
+/* IZOH:
+1. text.toLowerCase() => "Level" ni "level" qiladi, katta-kichik harf farqi yo'qoladi
+2. i < word.length / 2 => so'zning yarmigacha borish yetadi, chunki har qadamda ikki tomondan bittadan harf tekshiriladi
+3. word[i] => boshidan i-harf
+4. word[word.length - 1 - i] => oxiridan i-harf. "level" uchun: i=0 da index 4, i=1 da index 3
+5. !== bo'lsa return false => bitta juftlik mos kelmasa, darrov to'xtaydi
+6. return true => loop'dan KEYIN turadi: hamma juftlik mos kelgandagina palindrom. Loop ichiga yozilsa, birinchi harfdayoq true qaytarib yuboradi
+
+"hello": h va o teng emas => false
+"level": l=l, e=e, o'rtadagi v o'zi bilan teng => true
+*/
 
 /*#################### 4-DARAJA: while, do while ####################*/
 
