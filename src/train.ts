@@ -127,6 +127,10 @@ Qolganlari nested bo'lib yoki type'lari number emas. */
  GrapQL API
  (RPC, GPRS) */
 
+/* 
+ Traditional FD => BSSR(admin) => EJS
+ Modern      FD => SPA(user)  => REACT */
+
 /*=================== MITASK - N ============================
 Topshiriq sharti:
 Shunday function yozing, u string qabul qilsin va string palindrom yani togri oqilganda ham, 
