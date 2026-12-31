@@ -1,4 +1,36 @@
-console.log("======== train.ts is running MITASK P =========\n");
+console.log(
+  "======== Yangi yilingiz bilan, JUSTIN bu yil yangi kelajak quramiz. Ishga kiraman Insha`Allah! (2027.08) =========\n",
+);
+console.log("======== train.ts is running MITASK Q =========\n");
+
+/*Topshiriq sharti:
+Shunday function yozing, u 2 ta parametrga ega bo'lib
+birinchisi object, ikkinchisi string bo'lsin.
+Agar qabul qilinayotgan ikkinchi string, objectning
+biror bir propertysiga mos kelsa, 'true', aks holda mos kelmasa 'false' qaytarsin.
+
+MASALAN: hasProperty({ name: "BMW", model: "M3" }, "model"); return true;
+*/
+
+// Masalaning yechimi:
+function hasProperty(obj: Record<string, unknown>, key: string): boolean {
+  return Object.keys(obj).includes(key);
+}
+
+console.log(hasProperty({ name: "BMW", model: "M3" }, "model")); // true
+console.log(hasProperty({ name: "BMW", model: "M3" }, "year")); //false
+
+/* IZOH:
+1. obj: Record<string, unknown> => 1-parametr: key'lari string, value'lari istalgan type bo'lgan object
+2. key: string => 2-parametr: objectdan qidiriladigan property nomi
+3. : boolean => function faqat true yoki false qaytaradi
+4. Object.keys(obj) => objectning property nomlarini array qilib beradi: ["name", "model"]
+5. .includes(key) => shu array ichida key bor bo'lsa true, yo'q bo'lsa false
+6. 1-console.log => true, chunki "model" property bor
+7. 2-console.log => false, chunki "year" property yo'q
+*/
+
+// console.log("======== MITASK P =========\n");
 
 /*Topshiriq sharti:
 Parametr sifatida yagona object qabul qiladigan function yozing.
@@ -6,12 +38,12 @@ Qabul qilingan objectni nested array sifatida convert qilib qaytarsin
 MASALAN: objectToArray({a: 10, b: 20}) return [['a', 10], ['b', 20]] */
 
 // Masalaning yechimi:
-function objectToArray(obj: Record<string, unknown>): [string, unknown][] {
-  return Object.entries(obj);
-}
+// function objectToArray(obj: Record<string, unknown>): [string, unknown][] {
+//   return Object.entries(obj);
+// }
 
-console.log(objectToArray({ a: 10, b: 20 }));
-console.log(objectToArray({ x: { y: 1 }, z: [2, 3] }));
+// console.log(objectToArray({ a: 10, b: 20 }));
+// console.log(objectToArray({ x: { y: 1 }, z: [2, 3] }));
 
 /* IZOH: MEETINGDA yechildi
 1. obj: Record<string, unknown>
