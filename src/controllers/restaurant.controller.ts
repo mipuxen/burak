@@ -10,8 +10,8 @@ const restaurantController: T = {};
 //define
 restaurantController.goHome = (req: Request, res: Response) => {
   try {
-    console.log("Home Page");
-    res.send("Home Page");
+    console.log("GoHome");
+    res.render("Home");
     //send | json | redirect | end | render
   } catch (err) {
     console.log("Error, goHome:", err);
@@ -20,8 +20,8 @@ restaurantController.goHome = (req: Request, res: Response) => {
 
 restaurantController.getSignup = (req: Request, res: Response) => {
   try {
-    console.log("Signup Page");
-    res.send("Signup Page");
+    console.log("getSignup Page");
+    res.render("signup");
   } catch (err) {
     console.log("Error, getSignup:", err);
   }
@@ -44,8 +44,8 @@ restaurantController.processSignup = async (req: Request, res: Response) => {
 
 restaurantController.getLogin = (req: Request, res: Response) => {
   try {
-    console.log("Login Page");
-    res.send("Login Page");
+    console.log("getLogin Page");
+    res.render("login");
   } catch (err) {
     console.log("Error, getLogin:", err);
   }
