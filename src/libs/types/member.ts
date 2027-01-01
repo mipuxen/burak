@@ -7,7 +7,7 @@ export interface Member {
   memberNick: string;
   memberPhone: string;
   memberPassword?: string;
-  memberAddres?: string;
+  memberAddress?: string;
   memberDesc?: string;
   memberImage?: string;
   memberPoints: number;
