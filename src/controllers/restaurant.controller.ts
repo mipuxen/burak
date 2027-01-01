@@ -11,7 +11,7 @@ const restaurantController: T = {};
 restaurantController.goHome = (req: Request, res: Response) => {
   try {
     console.log("GoHome");
-    res.render("Home");
+    res.render("home");
     //send | json | redirect | end | render
   } catch (err) {
     console.log("Error, goHome:", err);
